@@ -5,7 +5,7 @@ const item = (page: Page, name: string) => page.getByRole('tree', { name: 'Files
 
 async function importFile(page: Page, name: string, text: string) {
   const chooser = page.waitForEvent('filechooser');
-  await page.getByRole('button', { name: 'Import' }).click();
+  await page.getByRole('button', { name: 'Import', exact: true }).click();
   await (await chooser).setFiles([{ name, mimeType: 'text/plain', buffer: Buffer.from(text) }]);
   await item(page, name).click();
 }

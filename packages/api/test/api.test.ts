@@ -171,6 +171,8 @@ describe('other endpoints', () => {
       '/v1/update',
       '/v1/validate',
       '/v1/version',
+      '/v1/workbook',
+      '/v1/workbook/import',
     ]);
     expect(Object.keys(doc.paths['/v1/generate'].post.requestBody.content)).toEqual(['multipart/form-data', 'application/json']);
     expect(doc.paths['/v1/render'].post.requestBody.content['application/json'].schema).toEqual({ $ref: '#/components/schemas/Diagram' });

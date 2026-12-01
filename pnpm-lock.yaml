@@ -90,6 +90,9 @@ importers:
       '@jtd/core':
         specifier: workspace:*
         version: link:../core
+      '@jtd/documents':
+        specifier: workspace:*
+        version: link:../documents
       fastify:
         specifier: ^5.12.8
         version: 5.12.8

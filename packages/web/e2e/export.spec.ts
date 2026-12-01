@@ -9,7 +9,7 @@ const pdfText = (b: Buffer) => [...b.toString('latin1').matchAll(/<([0-9a-f]*)> 
 
 async function importFiles(page: Page, files: Record<string, string>) {
   const chooser = page.waitForEvent('filechooser');
-  await page.getByRole('button', { name: 'Import' }).click();
+  await page.getByRole('button', { name: 'Import', exact: true }).click();
   await (await chooser).setFiles(Object.entries(files).map(([name, text]) => ({ name, mimeType: 'text/plain', buffer: Buffer.from(text) })));
 }
 

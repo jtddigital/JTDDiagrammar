@@ -1,0 +1,134 @@
+/* Modal dialogs (the platform's <dialog>), and the Excel data dialogs inside them (URS-WS-047..053). */
+.dialog {
+  width: min(640px, calc(100vw - 2rem));
+  max-height: calc(100vh - 4rem);
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md, 8px);
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: var(--shadow-md);
+}
+
+.dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.dialog[data-wide] {
+  width: min(880px, calc(100vw - 2rem));
+}
+
+.dialog::backdrop {
+  background: rgb(15 23 42 / 0.35);
+}
+
+.dialog__header,
+.dialog__footer {
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.dialog__footer {
+  border-top: 1px solid var(--color-border);
+  border-bottom: none;
+}
+
+.dialog__title {
+  margin: 0;
+  font-size: var(--step-1);
+}
+
+.dialog__body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: var(--space-3) var(--space-4);
+}
+
+.workbook__sheets {
+  --stack-gap: var(--space-2);
+}
+
+.workbook__sheet {
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.workbook__sheet summary {
+  cursor: pointer;
+  color: var(--color-text-muted);
+}
+
+.workbook__check {
+  --cluster-gap: var(--space-1);
+  font-size: var(--step--1);
+}
+
+.workbook__groups {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.workbook__group {
+  margin: 0;
+  padding: var(--space-1) var(--space-2) var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.workbook__group legend {
+  font-weight: 600;
+}
+
+.workbook__fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+}
+
+.workbook__options {
+  --stack-gap: var(--space-1);
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: var(--step--1);
+}
+
+.workbook__options legend {
+  font-weight: 600;
+}
+
+.workbook__preview h3 {
+  margin: 0;
+  font-size: var(--step-0);
+}
+
+.workbook__counts {
+  border-collapse: collapse;
+}
+
+.workbook__counts th,
+.workbook__counts td {
+  padding: var(--space-1) var(--space-3) var(--space-1) 0;
+  text-align: left;
+}
+
+.workbook__changes,
+.workbook__problems {
+  margin: 0;
+  padding-left: var(--space-4);
+}
+
+.workbook__problems [data-severity='error'],
+.workbook__problem {
+  color: var(--color-danger);
+}
+
+.workbook__note {
+  margin: 0;
+  color: var(--color-warning, #b45309);
+}

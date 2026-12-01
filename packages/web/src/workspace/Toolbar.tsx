@@ -1,4 +1,4 @@
-import { Download, FolderOpen, Link, Save } from '../ui/icons.tsx';
+import { Download, FolderOpen, Link, Save, Upload } from '../ui/icons.tsx';
 import { VersionBadge } from '../update/VersionBadge.tsx';
 import { PANES, type Layout, type PaneId } from './layout.ts';
 
@@ -27,6 +27,10 @@ interface Props {
   /** Other formats the current type exports, e.g. BPMN (URS-PM-018). */
   formats: { id: string; label: string }[];
   onExport(format: string): void;
+  /** Diagram data to and from Excel (URS-WS-047..053). */
+  canExportData: boolean;
+  onExportData(): void;
+  onImportData(): void;
 }
 
 /** App toolbar: file, pane visibility (URS-WEB-015), status, share and export. */
@@ -73,6 +77,12 @@ export function Toolbar(p: Props) {
       </button>
       <button type="button" className="btn" aria-label="Export PDF" disabled={!p.canPdf} onClick={p.onPdf}>
         <Download /> PDF
+      </button>
+      <button type="button" className="btn" aria-label="Export data to Excel" title="The diagram's data as an Excel workbook, to edit and import back" disabled={!p.canExportData} onClick={p.onExportData}>
+        <Download /> Data
+      </button>
+      <button type="button" className="btn" aria-label="Import data from Excel" title="Bring an edited data workbook back into the diagram, or make a new diagram from one" onClick={p.onImportData}>
+        <Upload /> Data
       </button>
       {p.formats.map((f) => (
         <button key={f.id} type="button" className="btn" aria-label={`Export ${f.label}`} onClick={() => p.onExport(f.id)}>
