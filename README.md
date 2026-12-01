@@ -4977,6 +4977,8 @@ Tasks, milestones and their dependencies over time. For project plans.
 | `start` | string | yes | Project start: items without fixed dates start no earlier. `YYYY-MM-DD`. |
 | `deadline` | string |  | Finishing after this date is a warning; drawn as a red line. `YYYY-MM-DD`. |
 | `timescale` | `auto` \| `day` \| `week` \| `month` \| `quarter` |  | The time axis: by `day`, `week`, `month` or `quarter`. `auto` (the default) picks one from the length of the work: days up to about six weeks, weeks up to about six months, then months, then quarters. |
+| `sort` | `source` \| `start` \| `end` |  | Row order: `source` (the default) as written; `start` by start date or `end` by finish date, earliest first. Items are sorted among their siblings, so summaries keep their items under them. Ties go to the earlier other date, then the written order; WBS numbers stay with their items. |
+| `sortLevels` | list of integer |  | With `sort`: the WBS levels to sort, 1 being the top-level items, 2 the items inside them, and so on; other levels keep the written order. E.g. `[2]` keeps the phases as written and sorts the tasks in each. Every level when absent. |
 | `today` | string |  | Today, or the date the plan is reported at: drawn as a green line at the start of the day. `YYYY-MM-DD`. |
 | `calendar` | object |  | Working days. Durations and lags count working days only. |
 | `calendar.workdays` | list of `sun` \| `mon` \| `tue` \| `wed` \| `thu` \| `fri` \| `sat` |  | Days of the week that are worked (default Monday to Friday). List all seven to count calendar days. |

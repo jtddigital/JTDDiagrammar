@@ -1,7 +1,7 @@
 import type { GraphIR, IREdge, IRNode } from '../../ir/types.ts';
 import { over } from '../section-styles.ts';
 import { COLUMNS, type Column, type Gantt } from './model.ts';
-import { scheduleOf, type Schedule } from './schedule.ts';
+import { scheduleOf, type Placed, type Schedule } from './schedule.ts';
 import { itemStyle, legendOf, SHAPE, kindOf } from './style.ts';
 
 const HEADER: Record<Column, { label: string; align: 'left' | 'center' | 'right' }> = {
@@ -15,7 +15,6 @@ const HEADER: Record<Column, { label: string; align: 'left' | 'center' | 'right'
 /** Days around the work worth shading, so a padded axis is shaded to its edges. */
 const SHADE_MARGIN = 100;
 
-/** One row per item in table order, a link per dependency, on the timeline engine (URS-TYP-015, URS-LY-015). */
 /** Green: the status date, at the start of its day (URS-TYP-030). */
 const TODAY = '#16a34a';
 
@@ -25,9 +24,30 @@ const markers = (s: Schedule) => [
   ...(s.today !== undefined ? [{ day: s.today, label: 'Today', style: { stroke: TODAY } }] : []),
 ];
 
+/**
+ * Rows in the chart's order (URS-TYP-032): as written, or each item's siblings sorted by start or end date
+ * (the other date, then the written order, breaking ties), depth first so summaries keep their items; only at
+ * the given WBS levels, when given.
+ */
+function ordered(rows: readonly Placed[], sort: Gantt['sort'], levels?: readonly number[]): Placed[] {
+  if (!sort || sort === 'source') return [...rows];
+  // Siblings at depth d are WBS level d + 1.
+  const sorted = (depth: number) => !levels || levels.includes(depth + 1);
+  const key = (r: Placed): [number, number] => (sort === 'start' ? [r.from, r.to] : [r.to, r.from]);
+  const kids = new Map<string | undefined, Placed[]>();
+  for (const r of rows) kids.set(r.parent?.path, [...(kids.get(r.parent?.path) ?? []), r]);
+  const walk = (parent: string | undefined, depth: number): Placed[] => {
+    const list = [...(kids.get(parent) ?? [])];
+    if (sorted(depth)) list.sort((a, b) => key(a)[0] - key(b)[0] || key(a)[1] - key(b)[1]);
+    return list.flatMap((r) => [r, ...walk(r.path, depth + 1)]);
+  };
+  return walk(undefined, 0);
+}
+
+/** One row per item in the chart's order, a link per dependency, on the timeline engine (URS-TYP-015, URS-LY-015). */
 export function toIR(m: Gantt): GraphIR {
   const s = scheduleOf(m);
-  const nodes: IRNode[] = s.rows.map((r) => ({
+  const nodes: IRNode[] = ordered(s.rows, m.sort, m.sortLevels).map((r) => ({
     id: r.item.id,
     shape: SHAPE[kindOf(r)],
     label: r.item.name,

@@ -155,6 +155,31 @@ describe('gantt chart (URS-TYP-015, URS-TYP-017)', () => {
     expect(scale(dayOf('2027-01-04')!, dayOf('2027-01-05')!, 'month').unit).toBe('month');
   });
 
+  it('orders rows as written, by start date or by end date, within each summary (URS-TYP-032)', () => {
+    // Long starts first and ends last; short starts later and ends first; late starts and ends last of all.
+    const tasks: Item[] = [
+      { id: 'late', name: 'Late', start: '2027-01-18', duration: 2 },
+      { id: 'phase', name: 'Phase', tasks: [
+        { id: 'long', name: 'Long', duration: 10 },
+        { id: 'short', name: 'Short', start: '2027-01-06', duration: 1 },
+      ] },
+      { id: 'early', name: 'Early', duration: 1 },
+    ];
+    const order = (sort?: Gantt['sort']) => render(plan(tasks, sort ? { sort } : {}), reg).ir!.nodes.map((n) => n.id);
+    expect(order()).toEqual(['late', 'phase', 'long', 'short', 'early']);
+    expect(order('source')).toEqual(order());
+    // Phase and Early both start on day one: the earlier end goes first. Items stay under their summary.
+    expect(order('start')).toEqual(['early', 'phase', 'long', 'short', 'late']);
+    expect(order('end')).toEqual(['early', 'phase', 'short', 'long', 'late']);
+    // WBS numbers stay with their items.
+    const wbs = render(plan(tasks, { sort: 'end' }), reg).ir!.nodes.map((n) => n.cells!.wbs);
+    expect(wbs).toEqual(['3', '2', '2.2', '2.1', '1']);
+    // Only the WBS levels asked for: [2] keeps the top level as written and sorts inside Phase; [1] the reverse.
+    expect(render(plan(tasks, { sort: 'end', sortLevels: [2] }), reg).ir!.nodes.map((n) => n.id)).toEqual(['late', 'phase', 'short', 'long', 'early']);
+    expect(render(plan(tasks, { sort: 'end', sortLevels: [1] }), reg).ir!.nodes.map((n) => n.id)).toEqual(['early', 'phase', 'long', 'short', 'late']);
+    expect(render(plan(tasks, { sort: 'end', sortLevels: [1, 2] }), reg).ir!.nodes.map((n) => n.id)).toEqual(order('end'));
+  });
+
   it('picks the axis unit from the length of the work', () => {
     const d = dayOf('2027-01-04')!;
     expect([10, 100, 500, 2000].map((n) => scale(d, d + n).unit)).toEqual(['day', 'week', 'month', 'quarter']);
