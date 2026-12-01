@@ -2,7 +2,7 @@
 
 | Field   | Value |
 |---------|-------|
-| Version | 0.86 (draft) |
+| Version | 0.87 (draft) |
 | Status  | Planning |
 | Owner   | Product |
 
@@ -79,6 +79,7 @@ A multi-type diagram language. Users define diagrams (flowcharts, cross-function
 | URS-TYP-029 | S | Signals, subscriptions, channels and rules drawn in the lifecycle and sap types (URS-PM-010, URS-PM-014): a Signals row (each signal in the column of the state or status whose entry publishes it, a dotted arrow from it) and a Subscribers row (external systems, handlers, operations, one node per name), with dashed arrows to subscribers labelled with the channel, and to a workflow's or release strategy's start; top-level rules with text and `via`, referenced by id from gates, steps, workflow start conditions and release conditions, shown with their text. | Examples; legend entries; checks: unique ids, known states, workflows and rules, one target per subscriber. | T | Verified |
 | URS-TYP-030 | S | Gantt **today line**: an optional `today` date (the date the plan is reported at) is drawn as a green dashed line down the chart at the start of that day, labelled "Today", next to the red deadline line. The chart widens to show it when it falls outside the work. An unreal date is an error. It is a fixed date in the source, so the same source always draws the same chart. | Unit tests: the line's place, colour and label; a date outside the work widens the chart; an unreal date is an error. README example. | T | Verified |
 | URS-TYP-031 | S | Gantt **time scale**: `timescale` draws the time axis by `day`, `week`, `month` or `quarter` (the header's lower row shows day numbers, the Monday of each week, month names or quarters; the upper row months or years), whatever the length of the work. `auto`, the default, picks the unit from the length of the work as before. The unit is generic in the timeline IR (`timeline.unit`), so any timeline type can use it. | Unit tests: each unit's width and headers; `auto` and absent match. | T | Verified |
+| URS-TYP-032 | S | Gantt **row order**: `sort` lists the rows as written (`source`, the default), by start date (`start`) or by finish date (`end`), earliest first. Items are sorted among their siblings, depth first, so each summary keeps its items under it and is placed by its own span. Ties go to the earlier other date, then the written order. WBS numbers stay with their items. Links and dates do not change. | Unit tests: the three orders, ties, nesting, WBS kept. | T | Verified |
 | URS-TYP-007 | W | Sequence and ER diagram types. | — | T | Proposed |
 
 ### 3.3 Input / Language (IN)
@@ -481,6 +482,7 @@ Updated with each change. `—` = not started.
 | TYP-029, PM-010 | core/src/diagrams/process/events.ts (`eventsSchema`, `eventDiagnostics`, `eventParts`, `eventLegend`, `eventsToProcess`, `ruleTexts`), shapes/{shape,library}.ts (`signal`, `labelDx`), render/svg/index.ts; lifecycle and sap model, schema, to-ir, legend, validate, to-process, examples; sap/model.ts (`withRules`) | core/test/events.test.ts, process.test.ts (mappings of the new examples), quality baseline, README examples | One helper draws both types. A referenced rule's text joins the conditions it is referenced from, so the existing gates and "If: …" lines show it; the process model keeps the rule by id too. Lifecycle shows the actions band whenever there are signals. AI extraction of signals and rules is not part of this requirement. |
 | TYP-030 | core/src/diagrams/gantt/{model,schema,schedule (`today`, unreal date),to-ir (`markers`: deadline red, today green),examples (`styled`),authoring}.ts; layout/timeline (markers), render/svg/grid.ts (marker colour from style) | core/test/gantt-render.test.ts (place, colour, label, widening), gantt-schedule.test.ts (unreal date), README `styled` example | No change to layout or render: today is a timeline marker with a style. |
 | TYP-031 | core/src/ir/types.ts (`Timeline.unit`, `TIME_UNITS`), layout/timeline/{scale.ts (`scale(…, unit)`), index.ts}; diagrams/gantt/{model,schema,to-ir,authoring}.ts | core/test/gantt-render.test.ts (units, headers, auto) | |
+| TYP-032 | core/src/diagrams/gantt/{model,schema,to-ir (`ordered`),authoring}.ts | core/test/gantt-render.test.ts (orders, ties, nesting, WBS) | Sorting is a drawing order only: the schedule, links and diagnostics are unchanged. |
 
 ## 5. Change Impact Assessment (required per change)
 ```
@@ -495,6 +497,7 @@ Tests:        <added / updated>
 | Ver | Date | Change |
 |-----|------|--------|
 | 0.1 | 2026-11-11 | Initial draft. |
+| 0.87 | 2026-12-01 | Owner request: Gantt rows sorted by start or end date (TYP-032, new). |
 | 0.86 | 2026-12-01 | Owner request: Gantt time axis by day, week or month (TYP-031, new). |
 | 0.85 | 2026-12-01 | Owner request: a Gantt `today` date drawn as a green line, like the deadline (TYP-030, new). |
 | 0.84 | 2026-12-01 | Owner request: an agent skill per diagram type, with instructions for ingesting material and writing output (DOC-007, new). |

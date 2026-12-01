@@ -32,6 +32,7 @@ Files in this skill:
 - Timing, from what the material states: "start" and "end" only for dates it fixes; "duration" in working days (1 week = 5) for lengths; "after": ["<id>"] when one thing follows another (finish-to-start), or "<id> SS", "<id> FF", "<id> SF" and lags such as "<id> FS+2" only when the material says so. Never invent dependencies; a task with neither a duration nor both dates is taken as one day (a warning).
 - "owner" for who does it. "deadline" for a final deadline (a red line); "today" for the date the plan is reported at (a green line), only when the material gives one. "calendar": { "holidays": [...] } for days off; "workdays" only if not Monday to Friday.
 - "timescale": "day", "week" or "month" (or "quarter") when the person asks for the chart by that unit; leave it out to let the length of the work decide.
+- "sort": "start" or "end" when the person wants rows by start or finish date; leave it out to keep the order of the material.
 - "columns" chooses the table: e.g. ["wbs", "name", "owner", "start", "end", "duration"]; [] for none.
 
 ## Output
@@ -107,6 +108,7 @@ Every field of the type, besides `version`, `type`, `title` and `theme`. `style`
 | `start` | string | yes | Project start: items without fixed dates start no earlier. `YYYY-MM-DD`. |
 | `deadline` | string |  | Finishing after this date is a warning; drawn as a red line. `YYYY-MM-DD`. |
 | `timescale` | `auto` \| `day` \| `week` \| `month` \| `quarter` |  | The time axis: by `day`, `week`, `month` or `quarter`. `auto` (the default) picks one from the length of the work: days up to about six weeks, weeks up to about six months, then months, then quarters. |
+| `sort` | `source` \| `start` \| `end` |  | Row order: `source` (the default) as written; `start` by start date or `end` by finish date, earliest first. Items are sorted among their siblings, so summaries keep their items under them. Ties go to the earlier other date, then the written order; WBS numbers stay with their items. |
 | `today` | string |  | Today, or the date the plan is reported at: drawn as a green line at the start of the day. `YYYY-MM-DD`. |
 | `calendar` | object |  | Working days. Durations and lags count working days only. |
 | `calendar.workdays` | list of `sun` \| `mon` \| `tue` \| `wed` \| `thu` \| `fri` \| `sat` |  | Days of the week that are worked (default Monday to Friday). List all seven to count calendar days. |

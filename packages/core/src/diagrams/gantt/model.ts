@@ -42,6 +42,8 @@ export interface Gantt {
   today?: string;
   /** The time axis: by day, week, month or quarter; `auto` (the default) picks one from the length of the work (URS-TYP-031). */
   timescale?: 'auto' | TimeUnit;
+  /** Row order: as written (default), or by start or end date within each summary (URS-TYP-032). */
+  sort?: 'source' | 'start' | 'end';
   calendar?: { workdays?: Weekday[]; holidays?: string[] };
   /** Table columns left of the chart, in order. */
   columns?: Column[];

@@ -16,6 +16,7 @@ export const ganttSchema = {
     start: date('Project start: items without fixed dates start no earlier.'),
     deadline: date('Finishing after this date is a warning; drawn as a red line.'),
     timescale: { type: 'string', enum: ['auto', ...TIME_UNITS], default: 'auto', description: 'The time axis: by `day`, `week`, `month` or `quarter`. `auto` (the default) picks one from the length of the work: days up to about six weeks, weeks up to about six months, then months, then quarters.' },
+    sort: { type: 'string', enum: ['source', 'start', 'end'], default: 'source', description: 'Row order: `source` (the default) as written; `start` by start date or `end` by finish date, earliest first. Items are sorted among their siblings, so summaries keep their items under them. Ties go to the earlier other date, then the written order; WBS numbers stay with their items.' },
     today: date('Today, or the date the plan is reported at: drawn as a green line at the start of the day.'),
     calendar: {
       type: 'object',
