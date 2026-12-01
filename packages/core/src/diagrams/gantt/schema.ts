@@ -14,6 +14,7 @@ export const ganttSchema = {
     ...envelope('gantt'),
     start: date('Project start: items without fixed dates start no earlier.'),
     deadline: date('Finishing after this date is a warning; drawn as a red line.'),
+    today: date('Today, or the date the plan is reported at: drawn as a green line at the start of the day.'),
     calendar: {
       type: 'object',
       additionalProperties: false,

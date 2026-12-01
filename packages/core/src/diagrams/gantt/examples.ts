@@ -52,13 +52,14 @@ export const examples: [Example, ...Example[]] = [
   {
     name: 'styled',
     title: 'Gantt chart, styled',
-    description: 'Styles by owner and type, a tag, three levels of items, external work (dashed), a buffer, a gate and a deliverable; a holiday and a deadline. The legend lists what is used.',
+    description: 'Styles by owner and type, a tag, three levels of items, external work (dashed), a buffer, a gate and a deliverable; a holiday, a deadline and today. The legend lists what is used.',
     source: {
       version: '1',
       type: 'gantt',
       title: 'Clinical study start-up',
       start: '2027-03-01',
       deadline: '2027-06-30',
+      today: '2027-03-15',
       calendar: { holidays: ['2027-05-31'] },
       styleBy: {
         type: { gate: { stroke: '#7c3aed' }, milestone: { stroke: '#0f172a' } },

@@ -4,6 +4,7 @@
   "title": "Clinical study start-up",
   "start": "2027-03-01",
   "deadline": "2027-06-30",
+  "today": "2027-03-15",
   "calendar": {
     "holidays": [
       "2027-05-31"

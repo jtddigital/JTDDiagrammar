@@ -1,7 +1,7 @@
 import type { GraphIR, IREdge, IRNode } from '../../ir/types.ts';
 import { over } from '../section-styles.ts';
 import { COLUMNS, type Column, type Gantt } from './model.ts';
-import { scheduleOf } from './schedule.ts';
+import { scheduleOf, type Schedule } from './schedule.ts';
 import { itemStyle, legendOf, SHAPE, kindOf } from './style.ts';
 
 const HEADER: Record<Column, { label: string; align: 'left' | 'center' | 'right' }> = {
@@ -16,6 +16,15 @@ const HEADER: Record<Column, { label: string; align: 'left' | 'center' | 'right'
 const SHADE_MARGIN = 100;
 
 /** One row per item in table order, a link per dependency, on the timeline engine (URS-TYP-015, URS-LY-015). */
+/** Green: the status date, at the start of its day (URS-TYP-030). */
+const TODAY = '#16a34a';
+
+/** Lines down the chart: the deadline at the end of its day (red), today at the start of its day (green). */
+const markers = (s: Schedule) => [
+  ...(s.deadline !== undefined ? [{ day: s.deadline + 1, label: 'Deadline' }] : []),
+  ...(s.today !== undefined ? [{ day: s.today, label: 'Today', style: { stroke: TODAY } }] : []),
+];
+
 export function toIR(m: Gantt): GraphIR {
   const s = scheduleOf(m);
   const nodes: IRNode[] = s.rows.map((r) => ({
@@ -54,7 +63,7 @@ export function toIR(m: Gantt): GraphIR {
     timeline: {
       columns: (m.columns ?? COLUMNS).map((id) => ({ id, ...HEADER[id] })),
       shade: s.offDays(lo, hi),
-      ...(s.deadline !== undefined && { markers: [{ day: s.deadline + 1, label: 'Deadline' }] }),
+      ...(markers(s).length && { markers: markers(s) }),
     },
     ...(legend.length && { legend }),
   };

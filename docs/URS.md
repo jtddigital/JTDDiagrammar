@@ -2,7 +2,7 @@
 
 | Field   | Value |
 |---------|-------|
-| Version | 0.84 (draft) |
+| Version | 0.85 (draft) |
 | Status  | Planning |
 | Owner   | Product |
 
@@ -77,6 +77,7 @@ A multi-type diagram language. Users define diagrams (flowcharts, cross-function
 | URS-TYP-027 | S | SAP charts without a status profile: an object whose progress is only a release status (e.g. a purchase requisition) can be charted from its release strategy and documents. Without statuses, each document is a column; a leading document is saved by a user, which publishes that it was created. | Purchase requisition example free of diagnostics. | T | Verified |
 | URS-TYP-028 | C | SAP MDG change requests: change request steps, change request statuses and rule-based workflow with BRF+ decision tables. Charted with the `process` type in the `sap` profile, which adds the MDG stereotypes (change request, status, action, workflow, step); decision tables are named rules evaluated by BRF+. | Example; maps onto the process model (URS-PM-016). | T | Verified |
 | URS-TYP-029 | S | Signals, subscriptions, channels and rules drawn in the lifecycle and sap types (URS-PM-010, URS-PM-014): a Signals row (each signal in the column of the state or status whose entry publishes it, a dotted arrow from it) and a Subscribers row (external systems, handlers, operations, one node per name), with dashed arrows to subscribers labelled with the channel, and to a workflow's or release strategy's start; top-level rules with text and `via`, referenced by id from gates, steps, workflow start conditions and release conditions, shown with their text. | Examples; legend entries; checks: unique ids, known states, workflows and rules, one target per subscriber. | T | Verified |
+| URS-TYP-030 | S | Gantt **today line**: an optional `today` date (the date the plan is reported at) is drawn as a green dashed line down the chart at the start of that day, labelled "Today", next to the red deadline line. The chart widens to show it when it falls outside the work. An unreal date is an error. It is a fixed date in the source, so the same source always draws the same chart. | Unit tests: the line's place, colour and label; a date outside the work widens the chart; an unreal date is an error. README example. | T | Verified |
 | URS-TYP-007 | W | Sequence and ER diagram types. | — | T | Proposed |
 
 ### 3.3 Input / Language (IN)
@@ -477,6 +478,7 @@ Updated with each change. `—` = not started.
 | TYP-028 | core/src/diagrams/process/profiles.ts (MDG stereotypes in `SAP`), process/type/examples.ts (`mdg-change-request`) | core/test/process-type.test.ts (MDG), bpmn.test.ts (exports), quality baseline, README example | Researched from SAP Help (rule-based workflow, change request statuses 01–06, single value decision table). A process-type example rather than more sap-type fields: MDG's change request is its own object with its own statuses. |
 | TYP-025..027 | sap/{model,schema,columns,documents,release,matrix,workflows,to-ir,to-process,validate,ai,examples}.ts (`reject`, `tcodes`, `txLabel`, `hasStatuses`, `docColumn`); process/profiles.ts (tags `tcodes` on steps, `reject` on release codes) | core/test/sap.test.ts (follow-ons), process.test.ts (mappings of every example), ai-assets (round trip), quality baseline, README examples `purchase-requisition` and `transaction-control` | `sap.statuses` now asks for statuses or documents. sap-transaction-control bends 11 → 10 after its transaction labels grew. |
 | TYP-029, PM-010 | core/src/diagrams/process/events.ts (`eventsSchema`, `eventDiagnostics`, `eventParts`, `eventLegend`, `eventsToProcess`, `ruleTexts`), shapes/{shape,library}.ts (`signal`, `labelDx`), render/svg/index.ts; lifecycle and sap model, schema, to-ir, legend, validate, to-process, examples; sap/model.ts (`withRules`) | core/test/events.test.ts, process.test.ts (mappings of the new examples), quality baseline, README examples | One helper draws both types. A referenced rule's text joins the conditions it is referenced from, so the existing gates and "If: …" lines show it; the process model keeps the rule by id too. Lifecycle shows the actions band whenever there are signals. AI extraction of signals and rules is not part of this requirement. |
+| TYP-030 | core/src/diagrams/gantt/{model,schema,schedule (`today`, unreal date),to-ir (`markers`: deadline red, today green),examples (`styled`),authoring}.ts; layout/timeline (markers), render/svg/grid.ts (marker colour from style) | core/test/gantt-render.test.ts (place, colour, label, widening), gantt-schedule.test.ts (unreal date), README `styled` example | No change to layout or render: today is a timeline marker with a style. |
 
 ## 5. Change Impact Assessment (required per change)
 ```
@@ -491,6 +493,7 @@ Tests:        <added / updated>
 | Ver | Date | Change |
 |-----|------|--------|
 | 0.1 | 2026-11-11 | Initial draft. |
+| 0.85 | 2026-12-01 | Owner request: a Gantt `today` date drawn as a green line, like the deadline (TYP-030, new). |
 | 0.84 | 2026-12-01 | Owner request: an agent skill per diagram type, with instructions for ingesting material and writing output (DOC-007, new). |
 | 0.83 | 2026-11-23 | Owner request: a diagram with errors is drawn as far as it can be, and can still be edited from the drawing (WEB-032, new; WEB-002 updated). |
 | 0.82 | 2026-11-21 | Owner feedback on the editing experiment: details in collapsible categories named by the schemas (WEB-028, new), changes tried as typing pauses (WEB-029, new), connecting by dragging one shape onto another (WEB-030, new), shapes placed anywhere as drafts until applied or connected (WEB-031, new); WEB-025 and WEB-026 updated. |
