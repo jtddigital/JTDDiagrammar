@@ -36,8 +36,10 @@ export interface Gantt {
   theme?: Theme;
   /** Project start (`YYYY-MM-DD`): unfixed items start no earlier. */
   start: string;
-  /** Finishing after this date is a warning; drawn as a line. */
+  /** Finishing after this date is a warning; drawn as a red line. */
   deadline?: string;
+  /** The status date: drawn as a green line (URS-TYP-030). */
+  today?: string;
   calendar?: { workdays?: Weekday[]; holidays?: string[] };
   /** Table columns left of the chart, in order. */
   columns?: Column[];

@@ -116,6 +116,25 @@ describe('gantt chart (URS-TYP-015, URS-TYP-017)', () => {
     expect(drawn(plan([{ id: 'a', name: 'A', duration: 3 }], { columns: [] })).cells!.filter((c) => c.text === 'Task')).toHaveLength(0);
   });
 
+  it('draws today as a green line at the start of its day, beside the red deadline (URS-TYP-030)', () => {
+    const g = drawn(plan([{ id: 'a', name: 'A', duration: 10 }], { deadline: '2027-01-29', today: '2027-01-08' }));
+    const [deadline, today] = g.rules!.filter((r) => r.kind === 'marker');
+    expect([deadline!.label, today!.label]).toEqual(['Deadline', 'Today']);
+    expect(today!.style?.stroke).toBe('#16a34a');
+    // Today starts its day; the deadline ends its day; both run the full height of the chart.
+    // Ten working days from Monday 4 January run to Friday 15 January: twelve calendar days wide.
+    const bar = g.nodes.find((n) => n.id === 'a')!;
+    const dayW = bar.w / 12;
+    expect(today!.from.x).toBeCloseTo(bar.x + 4 * dayW, 0);
+    expect(today!.to.y).toBe(deadline!.to.y);
+    const svg = render(plan([{ id: 'a', name: 'A', duration: 3 }], { today: '2027-01-05' }), reg).svg!;
+    expect(svg).toContain('stroke="#16a34a"');
+    expect(svg).toContain('>Today</text>');
+    // A date outside the work widens the chart to show it.
+    const late = drawn(plan([{ id: 'a', name: 'A', duration: 3 }], { today: '2027-03-01' }));
+    expect(late.rules!.find((r) => r.label === 'Today')!.from.x).toBeGreaterThan(late.nodes[0]!.x + late.nodes[0]!.w);
+  });
+
   it('picks the axis unit from the length of the work', () => {
     const d = dayOf('2027-01-04')!;
     expect([10, 100, 500, 2000].map((n) => scale(d, d + n).unit)).toEqual(['day', 'week', 'month', 'quarter']);

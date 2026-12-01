@@ -31,6 +31,8 @@ export interface Schedule {
   /** Day after the last day of work. */
   finish: number;
   deadline?: number;
+  /** The status date (URS-TYP-030). */
+  today?: number;
   /** Non-working days within [from, to). */
   offDays(from: number, to: number): number[];
 }
@@ -177,12 +179,15 @@ function schedule(m: Gantt): Schedule {
   const deadline = m.deadline === undefined ? undefined : dayOf(m.deadline);
   if (m.deadline !== undefined && deadline === undefined) out.push(error('gantt.date', `'${m.deadline}' is not a real date`, '/deadline'));
   if (deadline !== undefined && finish - 1 > deadline) out.push(warning('gantt.deadline', `the project finishes on ${isoOf(finish - 1)}, after its deadline (${m.deadline})`, '/deadline'));
+  const today = m.today === undefined ? undefined : dayOf(m.today);
+  if (m.today !== undefined && today === undefined) out.push(error('gantt.date', `'${m.today}' is not a real date`, '/today'));
   return {
     rows: result,
     diagnostics: out,
     start,
     finish,
     ...(deadline !== undefined && { deadline }),
+    ...(today !== undefined && { today }),
     offDays: (from, to) => Array.from({ length: Math.max(0, to - from) }, (_, i) => from + i).filter((d) => !cal.isWork(d)),
   };
 }

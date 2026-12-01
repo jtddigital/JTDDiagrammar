@@ -12,7 +12,7 @@ Files in this skill:
 - [schema.json](schema.json): the authoring JSON Schema, the contract the output must meet.
 - [examples/basic.json](examples/basic.json): Phases with tasks inside (summaries roll up), finish-to-start links, an approval gate and a launch milestone. Weekends are shaded and skipped.
 - [examples/links.json](examples/links.json): All four links: finish-to-start (with a buffer), start-to-start with a lag, finish-to-finish, and start-to-finish; a deliverable at the end.
-- [examples/styled.json](examples/styled.json): Styles by owner and type, a tag, three levels of items, external work (dashed), a buffer, a gate and a deliverable; a holiday and a deadline. The legend lists what is used.
+- [examples/styled.json](examples/styled.json): Styles by owner and type, a tag, three levels of items, external work (dashed), a buffer, a gate and a deliverable; a holiday, a deadline and today. The legend lists what is used.
 
 ## How to ingest material
 
@@ -30,7 +30,7 @@ Files in this skill:
 - "tasks": one item per task, milestone, deliverable or approval the material names, each with "id" and "name". Phases or work packages are items holding their items in their own "tasks" (any depth); they get no dates or duration: they span what is inside.
 - "type": "task" (the default, a bar), "milestone" (a date, no time: due dates, go-lives, launches), "deliverable", "gate" (an approval that holds back what follows), "buffer" (reserve time), "external" (work outside the team).
 - Timing, from what the material states: "start" and "end" only for dates it fixes; "duration" in working days (1 week = 5) for lengths; "after": ["<id>"] when one thing follows another (finish-to-start), or "<id> SS", "<id> FF", "<id> SF" and lags such as "<id> FS+2" only when the material says so. Never invent dependencies; a task with neither a duration nor both dates is taken as one day (a warning).
-- "owner" for who does it. "deadline" for a final deadline (a red line). "calendar": { "holidays": [...] } for days off; "workdays" only if not Monday to Friday.
+- "owner" for who does it. "deadline" for a final deadline (a red line); "today" for the date the plan is reported at (a green line), only when the material gives one. "calendar": { "holidays": [...] } for days off; "workdays" only if not Monday to Friday.
 - "columns" chooses the table: e.g. ["wbs", "name", "owner", "start", "end", "duration"]; [] for none.
 
 ## Output
@@ -105,6 +105,7 @@ Every field of the type, besides `version`, `type`, `title` and `theme`. `style`
 |-------|------|----------|-------------|
 | `start` | string | yes | Project start: items without fixed dates start no earlier. `YYYY-MM-DD`. |
 | `deadline` | string |  | Finishing after this date is a warning; drawn as a red line. `YYYY-MM-DD`. |
+| `today` | string |  | Today, or the date the plan is reported at: drawn as a green line at the start of the day. `YYYY-MM-DD`. |
 | `calendar` | object |  | Working days. Durations and lags count working days only. |
 | `calendar.workdays` | list of `sun` \| `mon` \| `tue` \| `wed` \| `thu` \| `fri` \| `sat` |  | Days of the week that are worked (default Monday to Friday). List all seven to count calendar days. |
 | `calendar.holidays` | list of string |  | Days off, shaded and skipped. |

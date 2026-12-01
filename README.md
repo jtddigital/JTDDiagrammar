@@ -2699,7 +2699,7 @@ Every example below is drawn by the app itself. To start from one, pick it from 
 
 ### Gantt chart, styled
 
-`type: gantt` · Styles by owner and type, a tag, three levels of items, external work (dashed), a buffer, a gate and a deliverable; a holiday and a deadline. The legend lists what is used.
+`type: gantt` · Styles by owner and type, a tag, three levels of items, external work (dashed), a buffer, a gate and a deliverable; a holiday, a deadline and today. The legend lists what is used.
 
 ![Gantt chart, styled](docs/img/gantt-styled.svg)
 
@@ -2712,6 +2712,7 @@ Every example below is drawn by the app itself. To start from one, pick it from 
   "title": "Clinical study start-up",
   "start": "2027-03-01",
   "deadline": "2027-06-30",
+  "today": "2027-03-15",
   "calendar": {
     "holidays": [
       "2027-05-31"
@@ -4975,6 +4976,7 @@ Tasks, milestones and their dependencies over time. For project plans.
 |-------|------|----------|-------------|
 | `start` | string | yes | Project start: items without fixed dates start no earlier. `YYYY-MM-DD`. |
 | `deadline` | string |  | Finishing after this date is a warning; drawn as a red line. `YYYY-MM-DD`. |
+| `today` | string |  | Today, or the date the plan is reported at: drawn as a green line at the start of the day. `YYYY-MM-DD`. |
 | `calendar` | object |  | Working days. Durations and lags count working days only. |
 | `calendar.workdays` | list of `sun` \| `mon` \| `tue` \| `wed` \| `thu` \| `fri` \| `sat` |  | Days of the week that are worked (default Monday to Friday). List all seven to count calendar days. |
 | `calendar.holidays` | list of string |  | Days off, shaded and skipped. |

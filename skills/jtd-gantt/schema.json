@@ -47,6 +47,11 @@
       "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
       "description": "Finishing after this date is a warning; drawn as a red line. `YYYY-MM-DD`."
     },
+    "today": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "Today, or the date the plan is reported at: drawn as a green line at the start of the day. `YYYY-MM-DD`."
+    },
     "calendar": {
       "type": "object",
       "additionalProperties": false,
