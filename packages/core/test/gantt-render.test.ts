@@ -174,6 +174,10 @@ describe('gantt chart (URS-TYP-015, URS-TYP-017)', () => {
     // WBS numbers stay with their items.
     const wbs = render(plan(tasks, { sort: 'end' }), reg).ir!.nodes.map((n) => n.cells!.wbs);
     expect(wbs).toEqual(['3', '2', '2.2', '2.1', '1']);
+    // Only the WBS levels asked for: [2] keeps the top level as written and sorts inside Phase; [1] the reverse.
+    expect(render(plan(tasks, { sort: 'end', sortLevels: [2] }), reg).ir!.nodes.map((n) => n.id)).toEqual(['late', 'phase', 'short', 'long', 'early']);
+    expect(render(plan(tasks, { sort: 'end', sortLevels: [1] }), reg).ir!.nodes.map((n) => n.id)).toEqual(['early', 'phase', 'long', 'short', 'late']);
+    expect(render(plan(tasks, { sort: 'end', sortLevels: [1, 2] }), reg).ir!.nodes.map((n) => n.id)).toEqual(order('end'));
   });
 
   it('picks the axis unit from the length of the work', () => {

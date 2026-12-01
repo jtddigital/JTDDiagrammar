@@ -181,6 +181,7 @@ function schedule(m: Gantt): Schedule {
   if (deadline !== undefined && finish - 1 > deadline) out.push(warning('gantt.deadline', `the project finishes on ${isoOf(finish - 1)}, after its deadline (${m.deadline})`, '/deadline'));
   const today = m.today === undefined ? undefined : dayOf(m.today);
   if (m.today !== undefined && today === undefined) out.push(error('gantt.date', `'${m.today}' is not a real date`, '/today'));
+  if (m.sortLevels && (!m.sort || m.sort === 'source')) out.push(warning('gantt.sortLevels', "'sortLevels' has no effect without 'sort' set to 'start' or 'end'", '/sortLevels'));
   return {
     rows: result,
     diagnostics: out,

@@ -44,6 +44,8 @@ export interface Gantt {
   timescale?: 'auto' | TimeUnit;
   /** Row order: as written (default), or by start or end date within each summary (URS-TYP-032). */
   sort?: 'source' | 'start' | 'end';
+  /** WBS levels whose items are sorted (1: the top level); every level when absent (URS-TYP-032). */
+  sortLevels?: number[];
   calendar?: { workdays?: Weekday[]; holidays?: string[] };
   /** Table columns left of the chart, in order. */
   columns?: Column[];

@@ -124,7 +124,7 @@ describe('gantt scheduling (URS-TYP-016)', () => {
       { id: 'd', name: 'D', start: '2027-02-30' },
       { id: 'e', name: 'E', start: '2027-01-08', end: '2027-01-05' },
       { id: 'a', name: 'Again' },
-    ], { deadline: '2027-01-05', today: '2027-02-31' });
+    ], { deadline: '2027-01-05', today: '2027-02-31', sortLevels: [2] });
     expect(codes(g)).toEqual(
       expect.arrayContaining([
         ['error', 'gantt.duplicate', '/tasks/6/id'],
@@ -138,6 +138,7 @@ describe('gantt scheduling (URS-TYP-016)', () => {
         ['warning', 'gantt.duration', '/tasks/6'],
         ['warning', 'gantt.deadline', '/deadline'],
         ['error', 'gantt.date', '/today'],
+        ['warning', 'gantt.sortLevels', '/sortLevels'],
       ]),
     );
     expect(scheduleOf(g).diagnostics.find((d) => d.code === 'gantt.cycle')!.message).toMatch(/a → b → a|b → a → b/);
