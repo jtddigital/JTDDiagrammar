@@ -1,0 +1,67 @@
+{
+  "version": "1",
+  "type": "orgchart",
+  "title": "Platform team",
+  "tags": {
+    "contractor": {
+      "dash": "dashed",
+      "fill": "#fff7ed",
+      "stroke": "#f97316"
+    },
+    "open": {
+      "opacity": 0.55,
+      "italic": true
+    },
+    "remote": {
+      "stroke": "#2563eb",
+      "lineWidth": 2
+    }
+  },
+  "people": [
+    {
+      "id": "lead",
+      "name": "Avery Chen",
+      "title": "Platform lead"
+    },
+    {
+      "id": "p1",
+      "name": "Sam Patel",
+      "title": "Engineer",
+      "manager": "lead",
+      "tags": [
+        "remote"
+      ]
+    },
+    {
+      "id": "p2",
+      "name": "Riley Kim",
+      "title": "Engineer",
+      "manager": "lead",
+      "tags": [
+        "contractor",
+        "remote"
+      ]
+    },
+    {
+      "id": "p3",
+      "name": "Morgan Diaz",
+      "title": "SRE",
+      "manager": "lead",
+      "tags": [
+        "contractor"
+      ],
+      "style": {
+        "fill": "#ecfdf5"
+      }
+    },
+    {
+      "id": "p4",
+      "name": "Open role",
+      "title": "Engineer",
+      "manager": "lead",
+      "tags": [
+        "open"
+      ]
+    }
+  ]
+}

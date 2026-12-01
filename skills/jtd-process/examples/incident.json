@@ -1,0 +1,219 @@
+{
+  "version": "1",
+  "type": "process",
+  "title": "Incident",
+  "profile": "servicenow",
+  "object": {
+    "label": "Incident",
+    "stereotype": "ServiceNow Record",
+    "values": {
+      "table": "incident"
+    }
+  },
+  "rules": [
+    {
+      "id": "notes",
+      "text": "Resolution notes filled in",
+      "via": "script"
+    }
+  ],
+  "regions": [
+    {
+      "id": "state",
+      "label": "State",
+      "states": [
+        {
+          "id": "new",
+          "label": "New",
+          "initial": true,
+          "stereotype": "ServiceNow State",
+          "values": {
+            "value": "1"
+          }
+        },
+        {
+          "id": "progress",
+          "label": "In Progress",
+          "stereotype": "ServiceNow State",
+          "values": {
+            "value": "2"
+          }
+        },
+        {
+          "id": "hold",
+          "label": "On Hold",
+          "stereotype": "ServiceNow State",
+          "values": {
+            "value": "3"
+          }
+        },
+        {
+          "id": "resolved",
+          "label": "Resolved",
+          "stereotype": "ServiceNow State",
+          "values": {
+            "value": "6"
+          }
+        },
+        {
+          "id": "closed",
+          "label": "Closed",
+          "final": true,
+          "stereotype": "ServiceNow State",
+          "values": {
+            "value": "7"
+          }
+        }
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "id": "assign",
+      "label": "Assign to me",
+      "callers": [
+        "user"
+      ],
+      "stereotype": "ServiceNow UI Action"
+    },
+    {
+      "id": "pause",
+      "label": "On hold",
+      "callers": [
+        "user"
+      ],
+      "stereotype": "ServiceNow UI Action"
+    },
+    {
+      "id": "resume",
+      "label": "Resume",
+      "callers": [
+        "user"
+      ],
+      "stereotype": "ServiceNow UI Action"
+    },
+    {
+      "id": "resolve",
+      "label": "Resolve",
+      "callers": [
+        "user"
+      ],
+      "stereotype": "ServiceNow UI Action"
+    },
+    {
+      "id": "reopen",
+      "label": "Reopen",
+      "callers": [
+        "user"
+      ],
+      "stereotype": "ServiceNow UI Action"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "new",
+      "to": "progress",
+      "trigger": {
+        "call": "assign"
+      }
+    },
+    {
+      "from": "progress",
+      "to": "hold",
+      "trigger": {
+        "call": "pause"
+      }
+    },
+    {
+      "from": "hold",
+      "to": "progress",
+      "trigger": {
+        "call": "resume"
+      }
+    },
+    {
+      "from": "progress",
+      "to": "resolved",
+      "trigger": {
+        "call": "resolve"
+      },
+      "guard": "notes"
+    },
+    {
+      "from": "resolved",
+      "to": "progress",
+      "trigger": {
+        "call": "reopen"
+      }
+    },
+    {
+      "from": "resolved",
+      "to": "closed",
+      "trigger": {
+        "after": "7d"
+      }
+    }
+  ],
+  "permissions": [
+    {
+      "state": "progress",
+      "operation": "resolve",
+      "role": "itil",
+      "outcome": "allowed"
+    },
+    {
+      "state": "hold",
+      "operation": "resolve",
+      "outcome": "forbidden"
+    }
+  ],
+  "signals": [
+    {
+      "id": "resolved",
+      "label": "Incident resolved",
+      "on": "resolved",
+      "to": [
+        {
+          "workflow": "survey"
+        },
+        {
+          "system": "Customer portal",
+          "channel": "REST"
+        }
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "survey",
+      "label": "Satisfaction survey",
+      "stereotype": "ServiceNow Flow",
+      "nodes": [
+        {
+          "id": "start",
+          "kind": "initial"
+        },
+        {
+          "id": "send",
+          "kind": "task",
+          "label": "Send survey",
+          "role": "System"
+        },
+        {
+          "id": "end",
+          "kind": "final"
+        }
+      ],
+      "flows": [
+        {
+          "from": "start",
+          "to": "send"
+        },
+        {
+          "from": "send",
+          "to": "end"
+        }
+      ]
+    }
+  ]
+}

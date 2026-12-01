@@ -1,0 +1,317 @@
+{
+  "version": "1",
+  "type": "lifecycle",
+  "title": "Change Control lifecycle",
+  "object": "change_control__c",
+  "info": {
+    "Lifecycle": "Change Control",
+    "Version": "3"
+  },
+  "annotate": {
+    "gates": true
+  },
+  "styleBy": {
+    "owner": {
+      "QA Reviewer": {
+        "fill": "#e0f2f1",
+        "stroke": "#00897b"
+      },
+      "Change Owner": {
+        "fill": "#fdecea",
+        "stroke": "#c62828"
+      }
+    }
+  },
+  "stages": [
+    {
+      "id": "initiation",
+      "label": "Initiation",
+      "states": [
+        "draft",
+        "in_review"
+      ]
+    },
+    {
+      "id": "execution",
+      "label": "Execution",
+      "states": [
+        "approved",
+        "in_progress"
+      ]
+    },
+    {
+      "id": "closure",
+      "label": "Closure",
+      "states": [
+        "closed",
+        "cancelled"
+      ]
+    }
+  ],
+  "states": [
+    {
+      "id": "draft",
+      "label": "Draft",
+      "stateType": "initial",
+      "security": {
+        "Owner": "Edit",
+        "Viewer": "Read"
+      }
+    },
+    {
+      "id": "in_review",
+      "label": "In Review",
+      "gate": {
+        "fields": [
+          "Description",
+          "Impact assessment"
+        ]
+      },
+      "security": {
+        "Owner": "Read",
+        "QA Reviewer": "Edit"
+      }
+    },
+    {
+      "id": "approved",
+      "label": "Approved",
+      "entryActions": [
+        "Set approval date"
+      ],
+      "records": [
+        {
+          "record": "Change Action",
+          "fields": [
+            "Owner = Change Owner"
+          ]
+        }
+      ],
+      "to": [
+        {
+          "state": "in_progress",
+          "label": "Start work",
+          "main": true
+        }
+      ]
+    },
+    {
+      "id": "in_progress",
+      "label": "In Progress",
+      "gate": {
+        "criteria": [
+          "Change actions assigned"
+        ]
+      }
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "stateType": "final",
+      "entryActions": [
+        "Lock record"
+      ],
+      "annotation": "Closed records are kept for 10 years, then archived by the retention job."
+    },
+    {
+      "id": "cancelled",
+      "label": "Cancelled",
+      "stateType": "cancelled"
+    }
+  ],
+  "sharedActions": [
+    {
+      "state": "cancelled",
+      "label": "Cancel",
+      "except": [
+        "closed"
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "review",
+      "label": "Review & Approval",
+      "start": {
+        "state": "draft",
+        "action": "Submit for review"
+      },
+      "steps": [
+        {
+          "id": "r_start",
+          "kind": "start",
+          "state": "draft",
+          "to": [
+            {
+              "step": "r_submit",
+              "main": true
+            }
+          ]
+        },
+        {
+          "id": "r_submit",
+          "kind": "stateChange",
+          "target": "in_review",
+          "to": [
+            {
+              "step": "r_review",
+              "main": true
+            }
+          ]
+        },
+        {
+          "id": "r_review",
+          "label": "Review change",
+          "owner": "QA Reviewer",
+          "state": "in_review",
+          "due": "5d",
+          "completion": "all",
+          "fields": [
+            "Risk level"
+          ],
+          "annotation": "The reviewer must not be the change owner.",
+          "verdicts": [
+            {
+              "name": "Approve",
+              "step": "r_approve",
+              "signature": true,
+              "main": true
+            },
+            {
+              "name": "Reject",
+              "step": "r_return",
+              "reasons": [
+                "Incomplete",
+                "Out of scope"
+              ],
+              "comment": true
+            }
+          ]
+        },
+        {
+          "id": "r_approve",
+          "kind": "stateChange",
+          "target": "approved",
+          "to": [
+            {
+              "step": "r_notify",
+              "main": true
+            }
+          ]
+        },
+        {
+          "id": "r_notify",
+          "kind": "notification",
+          "label": "Notify owner",
+          "owner": "Change Owner",
+          "state": "approved"
+        },
+        {
+          "id": "r_return",
+          "kind": "stateChange",
+          "target": "draft"
+        }
+      ]
+    },
+    {
+      "id": "closure",
+      "label": "Closure",
+      "start": {
+        "state": "in_progress",
+        "by": "entry"
+      },
+      "steps": [
+        {
+          "id": "c_start",
+          "kind": "start",
+          "state": "in_progress",
+          "to": [
+            {
+              "step": "c_split",
+              "main": true
+            }
+          ]
+        },
+        {
+          "id": "c_split",
+          "kind": "parallel",
+          "state": "in_progress",
+          "to": [
+            {
+              "step": "c_verify",
+              "main": true
+            },
+            {
+              "step": "c_docs"
+            }
+          ]
+        },
+        {
+          "id": "c_verify",
+          "label": "Verify effectiveness",
+          "owner": "Change Owner",
+          "state": "in_progress",
+          "signature": true,
+          "to": [
+            {
+              "step": "c_join",
+              "main": true
+            }
+          ]
+        },
+        {
+          "id": "c_docs",
+          "label": "Update documents",
+          "owner": "Document Control",
+          "state": "in_progress",
+          "to": [
+            {
+              "step": "c_join"
+            }
+          ]
+        },
+        {
+          "id": "c_join",
+          "kind": "join",
+          "state": "in_progress",
+          "to": [
+            {
+              "step": "c_fields",
+              "main": true
+            }
+          ]
+        },
+        {
+          "id": "c_fields",
+          "kind": "system",
+          "label": "Close record",
+          "fields": [
+            "Closure date = today"
+          ],
+          "state": "in_progress",
+          "to": [
+            {
+              "step": "c_close",
+              "main": true
+            }
+          ]
+        },
+        {
+          "id": "c_close",
+          "kind": "stateChange",
+          "target": "closed",
+          "to": [
+            {
+              "step": "c_end",
+              "main": true
+            }
+          ]
+        },
+        {
+          "id": "c_end",
+          "kind": "end",
+          "state": "closed"
+        }
+      ]
+    }
+  ]
+}

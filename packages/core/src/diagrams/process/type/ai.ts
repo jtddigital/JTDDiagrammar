@@ -2,6 +2,7 @@ import type { AiAssets } from '../../../registry/diagram-type.ts';
 import { VIA } from '../events.ts';
 import { NODE_KINDS, type NodeKind } from '../model.ts';
 import type { PrTrigger, ProcessDoc } from './model.ts';
+import { authoring } from './authoring.ts';
 
 const str = { type: 'string' } as const;
 const strs = { type: 'array', items: str } as const;
@@ -107,6 +108,7 @@ const trigger = (t: G['transitions'][number]): PrTrigger | undefined => {
 export const processAi: AiAssets<ProcessDoc> = {
   schema,
   guide,
+  authoring,
   examples,
   // States group into regions in order of appearance; nodes and flows into their workflows.
   fromGenerated: (generated) => {

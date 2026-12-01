@@ -1,0 +1,80 @@
+{
+  "version": "1",
+  "type": "state",
+  "title": "Media player",
+  "states": [
+    {
+      "id": "init",
+      "kind": "initial",
+      "to": [
+        {
+          "state": "stopped"
+        }
+      ]
+    },
+    {
+      "id": "stopped",
+      "label": "Stopped",
+      "to": [
+        {
+          "state": "active",
+          "event": "play"
+        }
+      ]
+    },
+    {
+      "id": "active",
+      "label": "Active",
+      "states": [
+        {
+          "id": "a0",
+          "kind": "initial",
+          "to": [
+            {
+              "state": "playing"
+            }
+          ]
+        },
+        {
+          "id": "playing",
+          "label": "Playing",
+          "to": [
+            {
+              "state": "paused",
+              "event": "pause"
+            },
+            {
+              "state": "playing",
+              "event": "tick",
+              "action": "advance"
+            },
+            {
+              "state": "error",
+              "event": "decode failure"
+            }
+          ]
+        },
+        {
+          "id": "paused",
+          "label": "Paused",
+          "to": [
+            {
+              "state": "playing",
+              "event": "resume"
+            }
+          ]
+        }
+      ],
+      "to": [
+        {
+          "state": "stopped",
+          "event": "stop"
+        }
+      ]
+    },
+    {
+      "id": "error",
+      "label": "Error"
+    }
+  ]
+}

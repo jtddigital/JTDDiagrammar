@@ -1,0 +1,93 @@
+{
+  "version": "1",
+  "type": "lifecycle",
+  "title": "Controlled document",
+  "direction": "TB",
+  "statesAs": "rows",
+  "states": [
+    {
+      "id": "draft",
+      "label": "Draft",
+      "stateType": "initial"
+    },
+    {
+      "id": "review",
+      "label": "In Review"
+    },
+    {
+      "id": "effective",
+      "label": "Effective",
+      "entryActions": [
+        "Publish to readers"
+      ],
+      "to": [
+        {
+          "state": "retired",
+          "label": "Retire",
+          "by": "job",
+          "after": "2 years"
+        }
+      ]
+    },
+    {
+      "id": "retired",
+      "label": "Retired",
+      "stateType": "final"
+    }
+  ],
+  "workflows": [
+    {
+      "id": "approval",
+      "label": "Approval",
+      "steps": [
+        {
+          "id": "a_start",
+          "kind": "start",
+          "state": "draft",
+          "to": [
+            {
+              "step": "a_send"
+            }
+          ]
+        },
+        {
+          "id": "a_send",
+          "kind": "stateChange",
+          "target": "review",
+          "to": [
+            {
+              "step": "a_sign"
+            }
+          ]
+        },
+        {
+          "id": "a_sign",
+          "label": "Sign off",
+          "owner": "Approver",
+          "state": "review",
+          "verdicts": [
+            {
+              "name": "Approve",
+              "step": "a_go",
+              "signature": true
+            },
+            {
+              "name": "Reject",
+              "step": "a_back"
+            }
+          ]
+        },
+        {
+          "id": "a_go",
+          "kind": "stateChange",
+          "target": "effective"
+        },
+        {
+          "id": "a_back",
+          "kind": "stateChange",
+          "target": "draft"
+        }
+      ]
+    }
+  ]
+}

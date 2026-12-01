@@ -1,6 +1,7 @@
 import type { AiAssets } from '../../registry/diagram-type.ts';
 import type { FlowBand, Flowchart, FlowLink, FlowNode } from './model.ts';
 import { FLOWCHART_SHAPES } from './model.ts';
+import { authoring } from './authoring.ts';
 
 const id = { type: 'string', description: 'Short unique id: lowercase letters, digits, "_" or "-", starting with a letter.' } as const;
 const band = { type: 'object', additionalProperties: false, required: ['id', 'label'], properties: { id, label: { type: 'string' } } } as const;
@@ -105,6 +106,7 @@ const examples = [
 export const flowchartAi: AiAssets<Flowchart> = {
   schema,
   guide,
+  authoring,
   examples,
   // Empty lanes/phases arrays are dropped: authoring requires at least one entry.
   fromGenerated: (generated) => {

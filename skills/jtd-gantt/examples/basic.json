@@ -1,0 +1,103 @@
+{
+  "version": "1",
+  "type": "gantt",
+  "title": "Website relaunch",
+  "start": "2027-01-04",
+  "tasks": [
+    {
+      "id": "discovery",
+      "name": "Discovery",
+      "tasks": [
+        {
+          "id": "research",
+          "name": "User research",
+          "duration": 5,
+          "owner": "UX"
+        },
+        {
+          "id": "reqs",
+          "name": "Requirements",
+          "duration": 3,
+          "owner": "Product",
+          "after": [
+            "research"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "design",
+      "name": "Design",
+      "tasks": [
+        {
+          "id": "wire",
+          "name": "Wireframes",
+          "duration": 5,
+          "owner": "UX",
+          "after": [
+            "reqs"
+          ]
+        },
+        {
+          "id": "visual",
+          "name": "Visual design",
+          "duration": 8,
+          "owner": "UX",
+          "after": [
+            "wire"
+          ]
+        },
+        {
+          "id": "signoff",
+          "name": "Design sign-off",
+          "type": "gate",
+          "after": [
+            "visual"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "build",
+      "name": "Build",
+      "tasks": [
+        {
+          "id": "front",
+          "name": "Front end",
+          "duration": 10,
+          "owner": "Dev",
+          "after": [
+            "signoff"
+          ]
+        },
+        {
+          "id": "back",
+          "name": "Back end",
+          "duration": 12,
+          "owner": "Dev",
+          "after": [
+            "reqs"
+          ]
+        },
+        {
+          "id": "test",
+          "name": "Integration test",
+          "duration": 4,
+          "owner": "QA",
+          "after": [
+            "front",
+            "back"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "launch",
+      "name": "Launch",
+      "type": "milestone",
+      "after": [
+        "test"
+      ]
+    }
+  ]
+}

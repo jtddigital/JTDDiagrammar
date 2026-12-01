@@ -1,4 +1,5 @@
 import type { AiAssets } from '../../registry/diagram-type.ts';
+import { authoring } from './authoring.ts';
 import {
   COMPLETIONS,
   STATE_TYPES,
@@ -169,6 +170,7 @@ const examples = [
 export const lifecycleAi: AiAssets<Lifecycle> = {
   schema,
   guide,
+  authoring,
   examples,
   // Steps from unknown workflows, and connections, verdicts or actions from unknown sources, are dropped.
   fromGenerated: (generated) => {

@@ -1,0 +1,63 @@
+{
+  "version": "1",
+  "type": "gantt",
+  "title": "Small build: link types",
+  "start": "2027-04-05",
+  "tasks": [
+    {
+      "id": "pour",
+      "name": "Pour foundation",
+      "duration": 4
+    },
+    {
+      "id": "cure",
+      "name": "Cure",
+      "type": "buffer",
+      "duration": 5,
+      "after": [
+        "pour"
+      ]
+    },
+    {
+      "id": "frame",
+      "name": "Frame",
+      "duration": 6,
+      "after": [
+        "cure"
+      ]
+    },
+    {
+      "id": "materials",
+      "name": "Deliver materials (SF)",
+      "duration": 3,
+      "after": [
+        "frame SF"
+      ]
+    },
+    {
+      "id": "inspect",
+      "name": "Inspect framing (SS+3)",
+      "duration": 2,
+      "after": [
+        "frame SS+3"
+      ]
+    },
+    {
+      "id": "wiring",
+      "name": "Wiring (FF+2)",
+      "duration": 4,
+      "after": [
+        "frame FF+2"
+      ]
+    },
+    {
+      "id": "drawings",
+      "name": "As-built drawings",
+      "type": "deliverable",
+      "after": [
+        "wiring",
+        "inspect"
+      ]
+    }
+  ]
+}

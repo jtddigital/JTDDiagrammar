@@ -1,0 +1,184 @@
+{
+  "version": "1",
+  "type": "sap",
+  "title": "Maintenance order transaction control",
+  "object": "Maintenance order (PM01)",
+  "profile": "ZPMORD",
+  "systemStatuses": [
+    {
+      "code": "CRTD",
+      "label": "Created"
+    },
+    {
+      "code": "REL",
+      "label": "Released"
+    },
+    {
+      "code": "TECO",
+      "label": "Technically completed"
+    },
+    {
+      "code": "CLSD",
+      "label": "Closed",
+      "annotation": "No more postings, including costs; the order is locked for changes.",
+      "tags": [
+        "Compliance"
+      ]
+    }
+  ],
+  "userStatuses": [
+    {
+      "code": "INIT",
+      "label": "Initial",
+      "number": 10,
+      "low": 10,
+      "high": 20,
+      "initial": true,
+      "system": "CRTD",
+      "auth": "PLANNER",
+      "control": {
+        "release": "forbidden"
+      }
+    },
+    {
+      "code": "APPR",
+      "label": "Approved",
+      "number": 20,
+      "low": 10,
+      "high": 30,
+      "system": "CRTD",
+      "auth": "SUPERV",
+      "control": {
+        "release": "allowed"
+      }
+    },
+    {
+      "code": "INWK",
+      "label": "In work",
+      "number": 30,
+      "low": 30,
+      "high": 40,
+      "system": "REL",
+      "setBy": [
+        "release"
+      ],
+      "control": {
+        "confirm": "allowed",
+        "teco": "warning"
+      }
+    },
+    {
+      "code": "DONE",
+      "label": "Work done",
+      "number": 40,
+      "low": 40,
+      "high": 40,
+      "system": "REL",
+      "auth": "PLANNER",
+      "control": {
+        "confirm": "warning",
+        "teco": "allowed"
+      }
+    },
+    {
+      "code": "HOLD",
+      "label": "On hold",
+      "control": {
+        "release": "forbidden",
+        "confirm": "forbidden"
+      },
+      "deletedBy": [
+        "teco"
+      ]
+    }
+  ],
+  "transactions": [
+    {
+      "id": "release",
+      "label": "Release",
+      "sets": [
+        "REL"
+      ],
+      "tcodes": [
+        "IW32"
+      ]
+    },
+    {
+      "id": "confirm",
+      "label": "Enter confirmation",
+      "tcodes": [
+        "IW41",
+        "F1606"
+      ]
+    },
+    {
+      "id": "teco",
+      "label": "Complete technically",
+      "sets": [
+        "TECO"
+      ],
+      "tcodes": [
+        "IW32"
+      ]
+    },
+    {
+      "id": "close",
+      "label": "Complete (business)",
+      "sets": [
+        "CLSD"
+      ],
+      "tcodes": [
+        "IW32"
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "approval",
+      "label": "Order approval",
+      "trigger": {
+        "status": "INIT",
+        "event": "Order created"
+      },
+      "conditions": [
+        "Estimated costs > 10,000 EUR"
+      ],
+      "tags": [
+        "Cost control"
+      ],
+      "steps": [
+        {
+          "id": "planning",
+          "recipients": "Maintenance planning manager",
+          "deadline": "2d",
+          "rework": "repeat",
+          "tcodes": [
+            "My Inbox"
+          ]
+        },
+        {
+          "id": "plant",
+          "recipients": "Plant manager",
+          "conditions": [
+            "Estimated costs > 50,000 EUR"
+          ],
+          "deadline": "3d",
+          "tags": [
+            "Cost control",
+            "Compliance"
+          ],
+          "tcodes": [
+            "My Inbox"
+          ]
+        }
+      ],
+      "released": "APPR"
+    }
+  ],
+  "matrix": true,
+  "annotate": true,
+  "annotationTarget": "label",
+  "annotationGroups": [
+    "tag"
+  ]
+}

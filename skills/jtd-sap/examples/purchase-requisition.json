@@ -1,0 +1,62 @@
+{
+  "version": "1",
+  "type": "sap",
+  "title": "Purchase requisition release",
+  "object": "Purchase requisition (NB)",
+  "documents": [
+    {
+      "id": "pr",
+      "label": "Purchase requisition",
+      "kind": "NB"
+    },
+    {
+      "id": "po",
+      "label": "Purchase order",
+      "kind": "NB",
+      "from": [
+        "pr"
+      ]
+    },
+    {
+      "id": "gr",
+      "label": "Goods receipt",
+      "from": [
+        "po"
+      ]
+    },
+    {
+      "id": "iv",
+      "label": "Supplier invoice",
+      "from": [
+        "gr"
+      ]
+    }
+  ],
+  "releaseStrategies": [
+    {
+      "id": "s1",
+      "label": "Requisition release (S1)",
+      "document": "pr",
+      "conditions": [
+        "Total value > 5,000 EUR"
+      ],
+      "codes": [
+        {
+          "code": "10",
+          "label": "Cost center manager",
+          "indicator": "Blocked",
+          "reject": true
+        },
+        {
+          "code": "20",
+          "label": "Purchasing manager",
+          "prerequisites": [
+            "10"
+          ],
+          "indicator": "Released for order",
+          "reject": true
+        }
+      ]
+    }
+  ]
+}

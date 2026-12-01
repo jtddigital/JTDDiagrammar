@@ -1,0 +1,293 @@
+{
+  "version": "1",
+  "type": "process",
+  "title": "Work order",
+  "object": {
+    "label": "Work order",
+    "stereotype": "Maximo Object",
+    "values": {
+      "table": "WORKORDER"
+    }
+  },
+  "info": {
+    "Platform": "IBM Maximo"
+  },
+  "rules": [
+    {
+      "id": "large",
+      "text": "Estimated cost > 25,000",
+      "via": "script"
+    }
+  ],
+  "regions": [
+    {
+      "id": "status",
+      "label": "Status",
+      "states": [
+        {
+          "id": "WAPPR",
+          "label": "Waiting on approval",
+          "initial": true
+        },
+        {
+          "id": "APPR",
+          "label": "Approved"
+        },
+        {
+          "id": "INPRG",
+          "label": "In progress"
+        },
+        {
+          "id": "COMP",
+          "label": "Completed",
+          "entry": [
+            "charge"
+          ]
+        },
+        {
+          "id": "CLOSE",
+          "label": "Closed",
+          "final": true,
+          "annotation": "Closed work orders cannot be changed; history is kept for audit."
+        },
+        {
+          "id": "CAN",
+          "label": "Cancelled",
+          "final": true
+        }
+      ]
+    },
+    {
+      "id": "hold",
+      "label": "Hold",
+      "states": [
+        {
+          "id": "free",
+          "label": "Not on hold",
+          "initial": true
+        },
+        {
+          "id": "held",
+          "label": "On hold"
+        }
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "id": "approve",
+      "label": "Approve"
+    },
+    {
+      "id": "start",
+      "label": "Start work",
+      "callers": [
+        "user"
+      ]
+    },
+    {
+      "id": "complete",
+      "label": "Complete",
+      "callers": [
+        "user"
+      ]
+    },
+    {
+      "id": "cancel",
+      "label": "Cancel",
+      "callers": [
+        "user"
+      ]
+    },
+    {
+      "id": "hold",
+      "label": "Put on hold",
+      "callers": [
+        "user"
+      ]
+    },
+    {
+      "id": "resume",
+      "label": "Resume",
+      "callers": [
+        "user"
+      ]
+    },
+    {
+      "id": "charge",
+      "label": "Post actual costs"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "WAPPR",
+      "to": "APPR",
+      "trigger": {
+        "call": "approve"
+      }
+    },
+    {
+      "from": "APPR",
+      "to": "INPRG",
+      "trigger": {
+        "call": "start"
+      }
+    },
+    {
+      "from": "INPRG",
+      "to": "COMP",
+      "trigger": {
+        "call": "complete"
+      }
+    },
+    {
+      "from": "COMP",
+      "to": "CLOSE",
+      "trigger": {
+        "after": "30d"
+      }
+    },
+    {
+      "from": "WAPPR",
+      "to": "CAN",
+      "trigger": {
+        "call": "cancel"
+      }
+    },
+    {
+      "from": "free",
+      "to": "held",
+      "trigger": {
+        "call": "hold"
+      }
+    },
+    {
+      "from": "held",
+      "to": "free",
+      "trigger": {
+        "call": "resume"
+      }
+    }
+  ],
+  "permissions": [
+    {
+      "state": "held",
+      "operation": "complete",
+      "outcome": "forbidden"
+    },
+    {
+      "state": "WAPPR",
+      "operation": "start",
+      "outcome": "forbidden"
+    },
+    {
+      "state": "APPR",
+      "operation": "cancel",
+      "role": "Supervisor",
+      "outcome": "allowed"
+    }
+  ],
+  "signals": [
+    {
+      "id": "created",
+      "label": "Work order created",
+      "on": "WAPPR",
+      "to": [
+        {
+          "workflow": "approval"
+        }
+      ]
+    },
+    {
+      "id": "approved",
+      "label": "Work order approved",
+      "to": [
+        {
+          "system": "Scheduling",
+          "channel": "MIF"
+        }
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "approval",
+      "label": "Approval",
+      "stereotype": "Maximo Workflow",
+      "nodes": [
+        {
+          "id": "start",
+          "kind": "initial"
+        },
+        {
+          "id": "size",
+          "kind": "decision",
+          "label": "Cost?"
+        },
+        {
+          "id": "manager",
+          "kind": "task",
+          "label": "Approve",
+          "role": "Maintenance manager",
+          "calls": [
+            "approve"
+          ]
+        },
+        {
+          "id": "auto",
+          "kind": "task",
+          "label": "Approve automatically",
+          "role": "System",
+          "calls": [
+            "approve"
+          ]
+        },
+        {
+          "id": "merge",
+          "kind": "merge"
+        },
+        {
+          "id": "tell",
+          "kind": "send",
+          "signal": "approved"
+        },
+        {
+          "id": "end",
+          "kind": "final"
+        }
+      ],
+      "flows": [
+        {
+          "from": "start",
+          "to": "size"
+        },
+        {
+          "from": "size",
+          "to": "manager",
+          "guard": "large"
+        },
+        {
+          "from": "size",
+          "to": "auto",
+          "guard": "Otherwise"
+        },
+        {
+          "from": "manager",
+          "to": "merge"
+        },
+        {
+          "from": "auto",
+          "to": "merge"
+        },
+        {
+          "from": "merge",
+          "to": "tell"
+        },
+        {
+          "from": "tell",
+          "to": "end"
+        }
+      ]
+    }
+  ]
+}

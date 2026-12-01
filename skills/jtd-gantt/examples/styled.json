@@ -1,0 +1,161 @@
+{
+  "version": "1",
+  "type": "gantt",
+  "title": "Clinical study start-up",
+  "start": "2027-03-01",
+  "deadline": "2027-06-30",
+  "calendar": {
+    "holidays": [
+      "2027-05-31"
+    ]
+  },
+  "styleBy": {
+    "type": {
+      "gate": {
+        "stroke": "#7c3aed"
+      },
+      "milestone": {
+        "stroke": "#0f172a"
+      }
+    },
+    "owner": {
+      "Clinical": {
+        "fill": "#dbeafe",
+        "stroke": "#2563eb"
+      },
+      "Regulatory": {
+        "fill": "#ede9fe",
+        "stroke": "#7c3aed"
+      },
+      "Vendor": {
+        "fill": "#fef3c7",
+        "stroke": "#d97706"
+      }
+    }
+  },
+  "tags": {
+    "critical": {
+      "stroke": "#dc2626",
+      "lineWidth": 2.5
+    }
+  },
+  "tasks": [
+    {
+      "id": "protocol",
+      "name": "Protocol",
+      "tasks": [
+        {
+          "id": "draft",
+          "name": "Draft protocol",
+          "duration": 10,
+          "owner": "Clinical",
+          "tags": [
+            "critical"
+          ]
+        },
+        {
+          "id": "review",
+          "name": "Medical review",
+          "duration": 5,
+          "owner": "Clinical",
+          "after": [
+            "draft"
+          ]
+        },
+        {
+          "id": "final",
+          "name": "Final protocol",
+          "type": "deliverable",
+          "after": [
+            "review"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reg",
+      "name": "Regulatory",
+      "tasks": [
+        {
+          "id": "prep",
+          "name": "Submission prep",
+          "duration": 8,
+          "owner": "Regulatory",
+          "after": [
+            "final"
+          ],
+          "tags": [
+            "critical"
+          ]
+        },
+        {
+          "id": "irb",
+          "name": "Ethics review",
+          "tasks": [
+            {
+              "id": "irbreview",
+              "name": "IRB review",
+              "type": "external",
+              "duration": 15,
+              "owner": "Vendor",
+              "after": [
+                "prep"
+              ]
+            },
+            {
+              "id": "approval",
+              "name": "IRB approval",
+              "type": "gate",
+              "after": [
+                "irbreview"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sites",
+      "name": "Site start-up",
+      "tasks": [
+        {
+          "id": "select",
+          "name": "Site selection",
+          "duration": 10,
+          "owner": "Clinical",
+          "after": [
+            "draft SS+5"
+          ]
+        },
+        {
+          "id": "contracts",
+          "name": "Site contracts",
+          "type": "external",
+          "duration": 12,
+          "owner": "Vendor",
+          "after": [
+            "select"
+          ]
+        },
+        {
+          "id": "reserve",
+          "name": "Contract reserve",
+          "type": "buffer",
+          "duration": 5,
+          "after": [
+            "contracts"
+          ]
+        },
+        {
+          "id": "siv",
+          "name": "First site initiated",
+          "type": "milestone",
+          "after": [
+            "approval",
+            "reserve"
+          ]
+        }
+      ]
+    }
+  ]
+}

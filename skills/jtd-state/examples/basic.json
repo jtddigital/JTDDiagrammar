@@ -1,0 +1,65 @@
+{
+  "version": "1",
+  "type": "state",
+  "title": "Support ticket",
+  "states": [
+    {
+      "id": "start",
+      "kind": "initial",
+      "to": [
+        {
+          "state": "open"
+        }
+      ]
+    },
+    {
+      "id": "open",
+      "label": "Open",
+      "to": [
+        {
+          "state": "progress",
+          "event": "assign"
+        }
+      ]
+    },
+    {
+      "id": "progress",
+      "label": "In progress",
+      "to": [
+        {
+          "state": "waiting",
+          "event": "ask",
+          "action": "notify customer"
+        },
+        {
+          "state": "closed",
+          "event": "resolve",
+          "guard": "fix verified"
+        }
+      ]
+    },
+    {
+      "id": "waiting",
+      "label": "Waiting on customer",
+      "to": [
+        {
+          "state": "progress",
+          "event": "reply"
+        }
+      ]
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "to": [
+        {
+          "state": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "kind": "final"
+    }
+  ]
+}

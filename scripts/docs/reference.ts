@@ -57,6 +57,9 @@ function rows(s: JsonSchema, root: JsonSchema, prefix: string, seen: Map<string,
 const table = (rs: readonly Row[]) =>
   ['| Field | Type | Required | Description |', '|-------|------|----------|-------------|', ...rs.map((r) => `| \`${r.field}\` | ${cell(r.type)} | ${r.required ? 'yes' : ''} | ${cell(r.description)} |`)].join('\n');
 
+/** A type's own fields (not the envelope), as a Markdown table (URS-DOC-006, URS-DOC-007). */
+export const fieldTable = (schema: JsonSchema): string => table(rows(schema, schema, '', new Map(), (k) => ENVELOPE.has(k)));
+
 /** Language reference generated from the authoring schemas (URS-DOC-006). */
 export function referenceSection(reg: Registry): string {
   const types = reg.types();
@@ -67,6 +70,6 @@ export function referenceSection(reg: Registry): string {
     '',
     table(envelope),
     '',
-    ...types.flatMap((t) => [`### \`${t.id}\``, '', t.description, '', table(rows(t.schema, t.schema, '', new Map(), (k) => ENVELOPE.has(k))), '']),
+    ...types.flatMap((t) => [`### \`${t.id}\``, '', t.description, '', fieldTable(t.schema), '']),
   ].join('\n');
 }
