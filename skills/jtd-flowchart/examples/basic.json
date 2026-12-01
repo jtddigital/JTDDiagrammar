@@ -1,0 +1,56 @@
+{
+  "version": "1",
+  "type": "flowchart",
+  "title": "Password reset",
+  "direction": "TB",
+  "nodes": [
+    {
+      "id": "start",
+      "shape": "terminator",
+      "label": "Start",
+      "to": [
+        {
+          "node": "request"
+        }
+      ]
+    },
+    {
+      "id": "request",
+      "label": "Request reset link",
+      "to": [
+        {
+          "node": "known"
+        }
+      ]
+    },
+    {
+      "id": "known",
+      "shape": "decision",
+      "label": "Email known?",
+      "to": [
+        {
+          "node": "send",
+          "label": "Yes"
+        },
+        {
+          "node": "end",
+          "label": "No"
+        }
+      ]
+    },
+    {
+      "id": "send",
+      "label": "Send link",
+      "to": [
+        {
+          "node": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "shape": "terminator",
+      "label": "End"
+    }
+  ]
+}

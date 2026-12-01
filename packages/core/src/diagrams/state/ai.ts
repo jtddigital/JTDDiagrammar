@@ -1,5 +1,6 @@
 import type { AiAssets } from '../../registry/diagram-type.ts';
 import { STATE_KINDS, type State, type StateDiagram, type StateLink } from './model.ts';
+import { authoring } from './authoring.ts';
 
 const str = { type: 'string' } as const;
 
@@ -123,6 +124,7 @@ const examples = [
 export const stateAi: AiAssets<StateDiagram> = {
   schema,
   guide,
+  authoring,
   examples,
   fromGenerated: (generated) => {
     const g = generated as Generated;

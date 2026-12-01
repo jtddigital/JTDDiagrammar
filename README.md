@@ -142,6 +142,8 @@ Pick the AI at the top of the pane:
 
 The AI can make mistakes: review what it drafts like anything else. The app sends your material to the AI for that request only, and keeps no copy.
 
+**Using another AI assistant or agent?** The [`skills/`](skills/README.md) folder has a skill for each diagram type: how to read your material and write the diagram, with the type's JSON Schema and examples. Copy one into Claude Code (`.claude/skills/`), upload it to Claude, or paste its `SKILL.md` and `schema.json` into another assistant, then open what it writes here.
+
 ![The AI pane: paste notes or attach documents to create a diagram](docs/img/web-generate.png)
 
 ## Keyboard shortcuts

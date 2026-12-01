@@ -1,5 +1,6 @@
 import type { AiAssets } from '../../registry/diagram-type.ts';
 import { REWORK, RULES, type Rule, type Sap, type SapDocument, type SapReleaseStrategy, type SapStep, type SapUserStatus, type SapWorkflow } from './model.ts';
+import { authoring } from './authoring.ts';
 
 const str = { type: 'string' } as const;
 const strs = { type: 'array', items: str } as const;
@@ -143,6 +144,7 @@ const examples = [
 export const sapAi: AiAssets<Sap> = {
   schema,
   guide,
+  authoring,
   examples,
   // Control entries and steps naming unknown statuses or workflows are dropped.
   fromGenerated: (generated) => {

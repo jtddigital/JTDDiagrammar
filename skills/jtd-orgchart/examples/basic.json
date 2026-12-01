@@ -1,0 +1,42 @@
+{
+  "version": "1",
+  "type": "orgchart",
+  "title": "Product team",
+  "people": [
+    {
+      "id": "ceo",
+      "name": "Avery Chen",
+      "title": "CEO"
+    },
+    {
+      "id": "cto",
+      "name": "Sam Patel",
+      "title": "CTO",
+      "manager": "ceo"
+    },
+    {
+      "id": "cpo",
+      "name": "Jordan Lee",
+      "title": "Head of Product",
+      "manager": "ceo"
+    },
+    {
+      "id": "eng1",
+      "name": "Riley Kim",
+      "title": "Engineer",
+      "manager": "cto"
+    },
+    {
+      "id": "eng2",
+      "name": "Morgan Diaz",
+      "title": "Engineer",
+      "manager": "cto"
+    },
+    {
+      "id": "pm",
+      "name": "Casey Ford",
+      "title": "Product Manager",
+      "manager": "cpo"
+    }
+  ]
+}

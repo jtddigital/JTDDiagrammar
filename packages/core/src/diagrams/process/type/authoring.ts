@@ -1,0 +1,8 @@
+/** Writing generic process source directly, e.g. by an agent skill (URS-DOC-007). Field names are the authoring schema's. */
+export const authoring = `- For a platform without its own type (e.g. IBM Maximo, PTC Windchill). "profile" ("sap", "veeva", "servicenow") only when the material is about one of those; then stereotypes must be the profile's. "object": { "label" } is the object whose behaviour the chart shows.
+- "regions": [{ "id", "label", "states": [{ "id", "label", "initial", "final", "entry" }] }]. A region is one independent dimension of the status (most objects have one, e.g. "status"; a hold flag is a second). Exactly one state per region is "initial"; end states are "final".
+- "operations": [{ "id", "label", "callers": ["user" | "job"] }]: what can be invoked on the object.
+- "transitions": [{ "from", "to", "trigger", "guard", "label" }] move between two states of the same region. "trigger" is exactly one of { "call": "<operation>" }, { "signal": "<signal>" }, { "after": "30d" }, { "at": "Year end" } or { "when": "<rule>" }; "guard" names a rule that must hold.
+- "permissions": [{ "state", "operation", "role", "outcome": "allowed" | "forbidden" }]: what each state allows.
+- "rules": [{ "id", "text" }] are named decisions; "signals": [{ "id", "label", "on": "<state>", "to": [{ "workflow" | "operation" | "handler" | "system", "channel" }] }] are facts published when a state is entered.
+- "workflows": [{ "id", "label", "nodes": [{ "id", "kind", "label", "role", "calls", "signal" }], "flows": [{ "from", "to", "guard" }] }]. Node kinds: "initial", "final", "task", "decision" and "merge", "fork" and "join", "send" (publishes "signal"). A task's "calls" are the operations it invokes.`;

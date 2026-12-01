@@ -1,0 +1,751 @@
+{
+  "$id": "urn:jtd:schema:v1:orgchart",
+  "title": "Org chart",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "type",
+    "people"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Optional schema URL for editor tooling."
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^1(\\.[0-9]+)?$",
+      "description": "Schema version; major 1 (e.g. \"1\", \"1.2\")."
+    },
+    "type": {
+      "type": "string",
+      "const": "orgchart",
+      "description": "Diagram type."
+    },
+    "title": {
+      "type": "string",
+      "description": "Title shown above the diagram."
+    },
+    "theme": {
+      "type": "string",
+      "enum": [
+        "default",
+        "dark"
+      ],
+      "default": "default",
+      "description": "Colour theme; element styles override it."
+    },
+    "direction": {
+      "type": "string",
+      "enum": [
+        "TB",
+        "LR"
+      ],
+      "default": "TB",
+      "description": "Top to bottom (default) or left to right."
+    },
+    "styles": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Default style per section (`people`, `lines`, `departments`); each item’s own `style` overrides it field by field.",
+      "properties": {
+        "people": {
+          "type": "object",
+          "title": "Style",
+          "description": "Default style for every item in `people`.",
+          "additionalProperties": false,
+          "properties": {
+            "fill": {
+              "type": "string",
+              "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+              "description": "Hex colour, `#rgb` or `#rrggbb`."
+            },
+            "stroke": {
+              "type": "string",
+              "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+              "description": "Hex colour, `#rgb` or `#rrggbb`."
+            },
+            "text": {
+              "type": "string",
+              "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+              "description": "Hex colour, `#rgb` or `#rrggbb`."
+            },
+            "dash": {
+              "type": "string",
+              "enum": [
+                "solid",
+                "dashed",
+                "dotted"
+              ],
+              "description": "Line style."
+            },
+            "lineWidth": {
+              "type": "number",
+              "minimum": 0.5,
+              "maximum": 8,
+              "description": "Line thickness in pixels, 0.5 to 8."
+            },
+            "fontSize": {
+              "type": "number",
+              "minimum": 8,
+              "maximum": 32,
+              "description": "Text size in pixels, 8 to 32."
+            },
+            "bold": {
+              "type": "boolean",
+              "description": "Bold text."
+            },
+            "italic": {
+              "type": "boolean",
+              "description": "Italic text."
+            },
+            "opacity": {
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 1,
+              "description": "Whole-element opacity, 0.1 to 1."
+            },
+            "arrowhead": {
+              "type": "string",
+              "enum": [
+                "triangle",
+                "open",
+                "diamond",
+                "circle",
+                "none"
+              ],
+              "description": "Edges: arrowhead shape (default `triangle`)."
+            },
+            "labelFill": {
+              "type": "string",
+              "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+              "description": "Background of edge labels and callouts."
+            },
+            "label": {
+              "type": "string",
+              "enum": [
+                "inside",
+                "callout",
+                "auto"
+              ],
+              "description": "Nodes: `inside` (default; the node grows to fit), `callout` (fixed-size node, label in a callout beside it) or `auto` (callout only when the label does not fit)."
+            },
+            "width": {
+              "type": "number",
+              "minimum": 16,
+              "maximum": 600,
+              "description": "Nodes: fixed width in pixels."
+            },
+            "height": {
+              "type": "number",
+              "minimum": 16,
+              "maximum": 400,
+              "description": "Nodes: fixed height in pixels."
+            }
+          },
+          "$comment": "group:appearance"
+        },
+        "lines": {
+          "type": "object",
+          "title": "Style",
+          "description": "Default style for every item in `lines`.",
+          "additionalProperties": false,
+          "properties": {
+            "fill": {
+              "type": "string",
+              "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+              "description": "Hex colour, `#rgb` or `#rrggbb`."
+            },
+            "stroke": {
+              "type": "string",
+              "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+              "description": "Hex colour, `#rgb` or `#rrggbb`."
+            },
+            "text": {
+              "type": "string",
+              "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+              "description": "Hex colour, `#rgb` or `#rrggbb`."
+            },
+            "dash": {
+              "type": "string",
+              "enum": [
+                "solid",
+                "dashed",
+                "dotted"
+              ],
+              "description": "Line style."
+            },
+            "lineWidth": {
+              "type": "number",
+              "minimum": 0.5,
+              "maximum": 8,
+              "description": "Line thickness in pixels, 0.5 to 8."
+            },
+            "fontSize": {
+              "type": "number",
+              "minimum": 8,
+              "maximum": 32,
+              "description": "Text size in pixels, 8 to 32."
+            },
+            "bold": {
+              "type": "boolean",
+              "description": "Bold text."
+            },
+            "italic": {
+              "type": "boolean",
+              "description": "Italic text."
+            },
+            "opacity": {
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 1,
+              "description": "Whole-element opacity, 0.1 to 1."
+            },
+            "arrowhead": {
+              "type": "string",
+              "enum": [
+                "triangle",
+                "open",
+                "diamond",
+                "circle",
+                "none"
+              ],
+              "description": "Edges: arrowhead shape (default `triangle`)."
+            },
+            "labelFill": {
+              "type": "string",
+              "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+              "description": "Background of edge labels and callouts."
+            },
+            "label": {
+              "type": "string",
+              "enum": [
+                "inside",
+                "callout",
+                "auto"
+              ],
+              "description": "Nodes: `inside` (default; the node grows to fit), `callout` (fixed-size node, label in a callout beside it) or `auto` (callout only when the label does not fit)."
+            },
+            "width": {
+              "type": "number",
+              "minimum": 16,
+              "maximum": 600,
+              "description": "Nodes: fixed width in pixels."
+            },
+            "height": {
+              "type": "number",
+              "minimum": 16,
+              "maximum": 400,
+              "description": "Nodes: fixed height in pixels."
+            }
+          },
+          "$comment": "group:appearance"
+        },
+        "departments": {
+          "type": "object",
+          "title": "Style",
+          "description": "Default style for every item in `departments`.",
+          "additionalProperties": false,
+          "properties": {
+            "fill": {
+              "type": "string",
+              "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+              "description": "Hex colour, `#rgb` or `#rrggbb`."
+            },
+            "stroke": {
+              "type": "string",
+              "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+              "description": "Hex colour, `#rgb` or `#rrggbb`."
+            },
+            "text": {
+              "type": "string",
+              "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+              "description": "Hex colour, `#rgb` or `#rrggbb`."
+            },
+            "dash": {
+              "type": "string",
+              "enum": [
+                "solid",
+                "dashed",
+                "dotted"
+              ],
+              "description": "Line style."
+            },
+            "lineWidth": {
+              "type": "number",
+              "minimum": 0.5,
+              "maximum": 8,
+              "description": "Line thickness in pixels, 0.5 to 8."
+            },
+            "fontSize": {
+              "type": "number",
+              "minimum": 8,
+              "maximum": 32,
+              "description": "Text size in pixels, 8 to 32."
+            },
+            "bold": {
+              "type": "boolean",
+              "description": "Bold text."
+            },
+            "italic": {
+              "type": "boolean",
+              "description": "Italic text."
+            },
+            "opacity": {
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 1,
+              "description": "Whole-element opacity, 0.1 to 1."
+            },
+            "arrowhead": {
+              "type": "string",
+              "enum": [
+                "triangle",
+                "open",
+                "diamond",
+                "circle",
+                "none"
+              ],
+              "description": "Edges: arrowhead shape (default `triangle`)."
+            },
+            "labelFill": {
+              "type": "string",
+              "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+              "description": "Background of edge labels and callouts."
+            },
+            "label": {
+              "type": "string",
+              "enum": [
+                "inside",
+                "callout",
+                "auto"
+              ],
+              "description": "Nodes: `inside` (default; the node grows to fit), `callout` (fixed-size node, label in a callout beside it) or `auto` (callout only when the label does not fit)."
+            },
+            "width": {
+              "type": "number",
+              "minimum": 16,
+              "maximum": 600,
+              "description": "Nodes: fixed width in pixels."
+            },
+            "height": {
+              "type": "number",
+              "minimum": 16,
+              "maximum": 400,
+              "description": "Nodes: fixed height in pixels."
+            }
+          },
+          "$comment": "group:appearance"
+        }
+      }
+    },
+    "departments": {
+      "type": "array",
+      "description": "Optional: a style, or a parent department, for departments named on people. Each department is drawn as a box around its people.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "description": "As written in `people[].department`."
+          },
+          "parent": {
+            "type": "string",
+            "description": "The department this one is drawn inside."
+          },
+          "style": {
+            "type": "object",
+            "title": "Style",
+            "description": "Colours, lines, text and node sizing (see Styling).",
+            "additionalProperties": false,
+            "properties": {
+              "fill": {
+                "type": "string",
+                "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+                "description": "Hex colour, `#rgb` or `#rrggbb`."
+              },
+              "stroke": {
+                "type": "string",
+                "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+                "description": "Hex colour, `#rgb` or `#rrggbb`."
+              },
+              "text": {
+                "type": "string",
+                "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+                "description": "Hex colour, `#rgb` or `#rrggbb`."
+              },
+              "dash": {
+                "type": "string",
+                "enum": [
+                  "solid",
+                  "dashed",
+                  "dotted"
+                ],
+                "description": "Line style."
+              },
+              "lineWidth": {
+                "type": "number",
+                "minimum": 0.5,
+                "maximum": 8,
+                "description": "Line thickness in pixels, 0.5 to 8."
+              },
+              "fontSize": {
+                "type": "number",
+                "minimum": 8,
+                "maximum": 32,
+                "description": "Text size in pixels, 8 to 32."
+              },
+              "bold": {
+                "type": "boolean",
+                "description": "Bold text."
+              },
+              "italic": {
+                "type": "boolean",
+                "description": "Italic text."
+              },
+              "opacity": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 1,
+                "description": "Whole-element opacity, 0.1 to 1."
+              },
+              "arrowhead": {
+                "type": "string",
+                "enum": [
+                  "triangle",
+                  "open",
+                  "diamond",
+                  "circle",
+                  "none"
+                ],
+                "description": "Edges: arrowhead shape (default `triangle`)."
+              },
+              "labelFill": {
+                "type": "string",
+                "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+                "description": "Background of edge labels and callouts."
+              },
+              "label": {
+                "type": "string",
+                "enum": [
+                  "inside",
+                  "callout",
+                  "auto"
+                ],
+                "description": "Nodes: `inside` (default; the node grows to fit), `callout` (fixed-size node, label in a callout beside it) or `auto` (callout only when the label does not fit)."
+              },
+              "width": {
+                "type": "number",
+                "minimum": 16,
+                "maximum": 600,
+                "description": "Nodes: fixed width in pixels."
+              },
+              "height": {
+                "type": "number",
+                "minimum": 16,
+                "maximum": 400,
+                "description": "Nodes: fixed height in pixels."
+              }
+            },
+            "$comment": "group:appearance"
+          }
+        }
+      }
+    },
+    "tags": {
+      "type": "object",
+      "propertyNames": {
+        "minLength": 1
+      },
+      "additionalProperties": {
+        "type": "object",
+        "title": "Style",
+        "description": "Colours, lines, text and node sizing (see Styling).",
+        "additionalProperties": false,
+        "properties": {
+          "fill": {
+            "type": "string",
+            "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+            "description": "Hex colour, `#rgb` or `#rrggbb`."
+          },
+          "stroke": {
+            "type": "string",
+            "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+            "description": "Hex colour, `#rgb` or `#rrggbb`."
+          },
+          "text": {
+            "type": "string",
+            "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+            "description": "Hex colour, `#rgb` or `#rrggbb`."
+          },
+          "dash": {
+            "type": "string",
+            "enum": [
+              "solid",
+              "dashed",
+              "dotted"
+            ],
+            "description": "Line style."
+          },
+          "lineWidth": {
+            "type": "number",
+            "minimum": 0.5,
+            "maximum": 8,
+            "description": "Line thickness in pixels, 0.5 to 8."
+          },
+          "fontSize": {
+            "type": "number",
+            "minimum": 8,
+            "maximum": 32,
+            "description": "Text size in pixels, 8 to 32."
+          },
+          "bold": {
+            "type": "boolean",
+            "description": "Bold text."
+          },
+          "italic": {
+            "type": "boolean",
+            "description": "Italic text."
+          },
+          "opacity": {
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 1,
+            "description": "Whole-element opacity, 0.1 to 1."
+          },
+          "arrowhead": {
+            "type": "string",
+            "enum": [
+              "triangle",
+              "open",
+              "diamond",
+              "circle",
+              "none"
+            ],
+            "description": "Edges: arrowhead shape (default `triangle`)."
+          },
+          "labelFill": {
+            "type": "string",
+            "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+            "description": "Background of edge labels and callouts."
+          },
+          "label": {
+            "type": "string",
+            "enum": [
+              "inside",
+              "callout",
+              "auto"
+            ],
+            "description": "Nodes: `inside` (default; the node grows to fit), `callout` (fixed-size node, label in a callout beside it) or `auto` (callout only when the label does not fit)."
+          },
+          "width": {
+            "type": "number",
+            "minimum": 16,
+            "maximum": 600,
+            "description": "Nodes: fixed width in pixels."
+          },
+          "height": {
+            "type": "number",
+            "minimum": 16,
+            "maximum": 400,
+            "description": "Nodes: fixed height in pixels."
+          }
+        },
+        "$comment": "group:appearance"
+      },
+      "description": "A style per tag name, e.g. `{ \"contractor\": { \"dash\": \"dashed\" } }`. It decorates everyone whose `tags` include that name, over `styles.people`; a person's own `style` overrides it field by field. A tag styled here that no one has is a warning."
+    },
+    "compact": {
+      "type": "string",
+      "enum": [
+        "horizontal",
+        "vertical",
+        "both"
+      ],
+      "description": "Save space by moving department boxes and teams: each team is laid out in a row or in balanced columns, whichever fits best. `horizontal` keeps the chart no wider than it is tall, `vertical` no taller than it is wide (neither ever longer that way than one row), `both` makes it as small as it can. Spacing is tighter that way too. Overrides the chart's `stack` and `multi`; a person's own `stack` or `multi` still wins."
+    },
+    "legend": {
+      "type": "boolean",
+      "default": true,
+      "description": "Draw a legend under the chart: a sample card in each styled tag's style, with the tag's name. Only tags someone has are shown."
+    },
+    "stack": {
+      "type": "boolean",
+      "default": false,
+      "description": "Stack each team under its manager instead of spreading it in a row: a column when top to bottom, a row when left to right."
+    },
+    "multi": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 12,
+      "description": "Split each stacked team into this many columns (rows when left to right). Implies `stack`."
+    },
+    "people": {
+      "type": "array",
+      "description": "Everyone in the chart.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z_][A-Za-z0-9_.-]*$",
+            "description": "Unique id: a letter or `_`, then letters, digits, `_`, `.` or `-`."
+          },
+          "name": {
+            "type": "string",
+            "description": "Shown first, on its own line."
+          },
+          "title": {
+            "type": "string",
+            "description": "Role, shown under the name."
+          },
+          "manager": {
+            "type": "string",
+            "pattern": "^[A-Za-z_][A-Za-z0-9_.-]*$",
+            "description": "Id of the person this person reports to; omit at the top.",
+            "$comment": "ref:people group:links"
+          },
+          "quote": {
+            "type": "string",
+            "description": "Supporting excerpt from the source material; shown as a tooltip.",
+            "$comment": "group:notes"
+          },
+          "style": {
+            "type": "object",
+            "title": "Style",
+            "description": "Colours, lines, text and node sizing (see Styling).",
+            "additionalProperties": false,
+            "properties": {
+              "fill": {
+                "type": "string",
+                "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+                "description": "Hex colour, `#rgb` or `#rrggbb`."
+              },
+              "stroke": {
+                "type": "string",
+                "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+                "description": "Hex colour, `#rgb` or `#rrggbb`."
+              },
+              "text": {
+                "type": "string",
+                "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+                "description": "Hex colour, `#rgb` or `#rrggbb`."
+              },
+              "dash": {
+                "type": "string",
+                "enum": [
+                  "solid",
+                  "dashed",
+                  "dotted"
+                ],
+                "description": "Line style."
+              },
+              "lineWidth": {
+                "type": "number",
+                "minimum": 0.5,
+                "maximum": 8,
+                "description": "Line thickness in pixels, 0.5 to 8."
+              },
+              "fontSize": {
+                "type": "number",
+                "minimum": 8,
+                "maximum": 32,
+                "description": "Text size in pixels, 8 to 32."
+              },
+              "bold": {
+                "type": "boolean",
+                "description": "Bold text."
+              },
+              "italic": {
+                "type": "boolean",
+                "description": "Italic text."
+              },
+              "opacity": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 1,
+                "description": "Whole-element opacity, 0.1 to 1."
+              },
+              "arrowhead": {
+                "type": "string",
+                "enum": [
+                  "triangle",
+                  "open",
+                  "diamond",
+                  "circle",
+                  "none"
+                ],
+                "description": "Edges: arrowhead shape (default `triangle`)."
+              },
+              "labelFill": {
+                "type": "string",
+                "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+                "description": "Background of edge labels and callouts."
+              },
+              "label": {
+                "type": "string",
+                "enum": [
+                  "inside",
+                  "callout",
+                  "auto"
+                ],
+                "description": "Nodes: `inside` (default; the node grows to fit), `callout` (fixed-size node, label in a callout beside it) or `auto` (callout only when the label does not fit)."
+              },
+              "width": {
+                "type": "number",
+                "minimum": 16,
+                "maximum": 600,
+                "description": "Nodes: fixed width in pixels."
+              },
+              "height": {
+                "type": "number",
+                "minimum": 16,
+                "maximum": 400,
+                "description": "Nodes: fixed height in pixels."
+              }
+            },
+            "$comment": "group:appearance"
+          },
+          "stack": {
+            "type": "boolean",
+            "description": "This person's team: stacked (true) or in a row (false). Default: the chart's `stack`.",
+            "$comment": "group:placement"
+          },
+          "multi": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12,
+            "description": "This person's team stacked in this many columns (rows when left to right).",
+            "$comment": "group:placement"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Tag names, e.g. `[\"contractor\", \"remote\"]`. Each tag styled in the chart's `tags` decorates this person; where tags set the same field, the later one wins, and this person's own `style` wins over all of them.",
+            "$comment": "group:appearance"
+          },
+          "department": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Department name. People in a department are boxed together, labelled with it; it needs no head, and their manager may be outside it. People reporting to different managers get a box under each.",
+            "$comment": "group:placement"
+          }
+        }
+      }
+    }
+  }
+}

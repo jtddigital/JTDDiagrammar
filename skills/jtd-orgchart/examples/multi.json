@@ -1,0 +1,49 @@
+{
+  "version": "1",
+  "type": "orgchart",
+  "title": "Customer support",
+  "people": [
+    {
+      "id": "lead",
+      "name": "Avery Chen",
+      "title": "Head of Support",
+      "multi": 2
+    },
+    {
+      "id": "s1",
+      "name": "Sam Patel",
+      "title": "Agent",
+      "manager": "lead"
+    },
+    {
+      "id": "s2",
+      "name": "Jordan Lee",
+      "title": "Agent",
+      "manager": "lead"
+    },
+    {
+      "id": "s3",
+      "name": "Riley Kim",
+      "title": "Agent",
+      "manager": "lead"
+    },
+    {
+      "id": "s4",
+      "name": "Morgan Diaz",
+      "title": "Agent",
+      "manager": "lead"
+    },
+    {
+      "id": "s5",
+      "name": "Casey Ford",
+      "title": "Senior agent",
+      "manager": "lead"
+    },
+    {
+      "id": "s6",
+      "name": "Quinn Ross",
+      "title": "Team coach",
+      "manager": "lead"
+    }
+  ]
+}

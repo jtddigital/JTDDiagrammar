@@ -1,0 +1,101 @@
+{
+  "version": "1",
+  "type": "flowchart",
+  "title": "Order fulfilment",
+  "direction": "LR",
+  "lanes": [
+    {
+      "id": "customer",
+      "label": "Customer"
+    },
+    {
+      "id": "sales",
+      "label": "Sales"
+    },
+    {
+      "id": "warehouse",
+      "label": "Warehouse"
+    }
+  ],
+  "phases": [
+    {
+      "id": "order",
+      "label": "Order"
+    },
+    {
+      "id": "fulfil",
+      "label": "Fulfil"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "start",
+      "shape": "terminator",
+      "label": "Start",
+      "lane": "customer",
+      "phase": "order",
+      "to": [
+        {
+          "node": "place"
+        }
+      ]
+    },
+    {
+      "id": "place",
+      "label": "Place order",
+      "lane": "customer",
+      "phase": "order",
+      "to": [
+        {
+          "node": "stock"
+        }
+      ]
+    },
+    {
+      "id": "stock",
+      "shape": "decision",
+      "label": "In stock?",
+      "lane": "sales",
+      "phase": "order",
+      "to": [
+        {
+          "node": "ship",
+          "label": "Yes"
+        },
+        {
+          "node": "notify",
+          "label": "No"
+        }
+      ]
+    },
+    {
+      "id": "ship",
+      "label": "Ship order",
+      "lane": "warehouse",
+      "phase": "fulfil",
+      "to": [
+        {
+          "node": "end"
+        }
+      ]
+    },
+    {
+      "id": "notify",
+      "label": "Notify backorder",
+      "lane": "sales",
+      "phase": "fulfil",
+      "to": [
+        {
+          "node": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "shape": "terminator",
+      "label": "End",
+      "lane": "customer",
+      "phase": "fulfil"
+    }
+  ]
+}

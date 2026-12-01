@@ -22,6 +22,11 @@ export interface AiAssets<M = unknown> {
   guide: string;
   /** Few-shot pairs: material → generation-schema output. */
   examples: readonly { input: string; output: unknown }[];
+  /**
+   * Instructions for writing this type's authoring source directly, in its field names, e.g. for an agent skill
+   * (URS-DOC-007). `guide` speaks of the generation schema, whose names can differ.
+   */
+  authoring?: string;
 }
 
 /** A change to a source document: the value for the JSON Pointer `at`, or, with `append`, added to the array there (made if missing). */

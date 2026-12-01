@@ -1,0 +1,189 @@
+{
+  "version": "1",
+  "type": "sap",
+  "title": "Maintenance order events",
+  "object": "Maintenance order (PM01)",
+  "profile": "ZPMORD",
+  "systemStatuses": [
+    {
+      "code": "CRTD",
+      "label": "Created"
+    },
+    {
+      "code": "REL",
+      "label": "Released"
+    },
+    {
+      "code": "TECO",
+      "label": "Technically completed"
+    },
+    {
+      "code": "CLSD",
+      "label": "Closed",
+      "annotation": "No more postings, including costs; the order is locked for changes.",
+      "tags": [
+        "Compliance"
+      ]
+    }
+  ],
+  "userStatuses": [
+    {
+      "code": "INIT",
+      "label": "Initial",
+      "number": 10,
+      "low": 10,
+      "high": 20,
+      "initial": true,
+      "system": "CRTD",
+      "auth": "PLANNER",
+      "control": {
+        "release": "forbidden"
+      }
+    },
+    {
+      "code": "APPR",
+      "label": "Approved",
+      "number": 20,
+      "low": 10,
+      "high": 30,
+      "system": "CRTD",
+      "auth": "SUPERV",
+      "control": {
+        "release": "allowed"
+      }
+    },
+    {
+      "code": "INWK",
+      "label": "In work",
+      "number": 30,
+      "low": 30,
+      "high": 40,
+      "system": "REL",
+      "setBy": [
+        "release"
+      ],
+      "control": {
+        "confirm": "allowed",
+        "teco": "warning"
+      }
+    },
+    {
+      "code": "DONE",
+      "label": "Work done",
+      "number": 40,
+      "low": 40,
+      "high": 40,
+      "system": "REL",
+      "auth": "PLANNER",
+      "control": {
+        "confirm": "warning",
+        "teco": "allowed"
+      }
+    },
+    {
+      "code": "HOLD",
+      "label": "On hold",
+      "control": {
+        "release": "forbidden",
+        "confirm": "forbidden"
+      },
+      "deletedBy": [
+        "teco"
+      ]
+    }
+  ],
+  "transactions": [
+    {
+      "id": "release",
+      "label": "Release",
+      "sets": [
+        "REL"
+      ]
+    },
+    {
+      "id": "confirm",
+      "label": "Enter confirmation"
+    },
+    {
+      "id": "teco",
+      "label": "Complete technically",
+      "sets": [
+        "TECO"
+      ]
+    },
+    {
+      "id": "close",
+      "label": "Complete (business)",
+      "sets": [
+        "CLSD"
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "approval",
+      "label": "Order approval",
+      "trigger": {
+        "status": "INIT",
+        "event": "Order created"
+      },
+      "conditions": [
+        "Estimated costs > 10,000 EUR"
+      ],
+      "tags": [
+        "Cost control"
+      ],
+      "steps": [
+        {
+          "id": "planning",
+          "recipients": "Maintenance planning manager",
+          "deadline": "2d",
+          "rework": "repeat"
+        },
+        {
+          "id": "plant",
+          "recipients": "Plant manager",
+          "rules": [
+            "major"
+          ],
+          "deadline": "3d"
+        }
+      ],
+      "released": "APPR"
+    }
+  ],
+  "rules": [
+    {
+      "id": "major",
+      "text": "Estimated costs > 50,000 EUR",
+      "via": "BRF+"
+    }
+  ],
+  "signals": [
+    {
+      "id": "released",
+      "label": "Order released",
+      "on": "REL",
+      "to": [
+        {
+          "system": "Field service app",
+          "channel": "Event Mesh"
+        },
+        {
+          "handler": "Reservation BAdI"
+        }
+      ]
+    },
+    {
+      "id": "completed",
+      "label": "Order completed",
+      "on": "TECO",
+      "to": [
+        {
+          "system": "Asset analytics",
+          "channel": "IDoc"
+        }
+      ]
+    }
+  ]
+}

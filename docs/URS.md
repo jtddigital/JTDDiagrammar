@@ -2,7 +2,7 @@
 
 | Field   | Value |
 |---------|-------|
-| Version | 0.83 (draft) |
+| Version | 0.84 (draft) |
 | Status  | Planning |
 | Owner   | Product |
 
@@ -255,6 +255,7 @@ A multi-type diagram language. Users define diagrams (flowcharts, cross-function
 | URS-DOC-004 | M | CI fails if README images differ from the current renderer output, or if a registered type has no README example. | CI job. | T | Verified |
 | URS-DOC-005 | S | Web app screenshots of the workspace and of the AI pane. | Present in the README. | I | Verified |
 | URS-DOC-006 | S | The per-type language reference (field tables) is generated from the authoring schemas. | The script reproduces the committed files. | T | Verified |
+| URS-DOC-007 | S | **Agent skills per diagram type.** For every registered type, a skill folder (`skills/jtd-<type>/`, in the Agent Skills layout) tells an AI agent how to ingest material (documents, notes, lists, tables) and output a valid source document of that type: shared steps for reading material, ids, wording, provenance and not inventing; the type's own rules in its authoring field names (`ai.authoring` in the type's folder); the output contract (JSON only, valid against the bundled `schema.json`, how to validate and render through the app or API); how to update an existing document; worked examples (material and output) and the field table; plus the type's examples as files. They are generated from the registry with the rest of the docs, never edited by hand. | Unit tests: every type has a skill with valid front matter, its schema and examples; its rules name only fields its schema has; its worked examples compile without errors. `pnpm docs:check` reproduces the committed files. | T | Verified |
 
 ### 3.11 Non-Functional (NF)
 | ID | Pri | Requirement | Acceptance criteria | Verify | Status |
@@ -404,6 +405,7 @@ Updated with each change. `—` = not started.
 | API-007 | api/src/input.ts (content-type parsers) | api/test/api.test.ts | JSON, XML, YAML; others 415. |
 | IN-006, IN-007 | core/src/adapters/{xml,yaml,index}.ts | core/test/adapters.test.ts | Schema-guided, type-agnostic XML; DOCTYPE refused; YAML alias cap. Every golden and example round-trips to byte-identical SVG. |
 | DOC-006 | scripts/docs/reference.ts, schema descriptions | scripts/docs/readme.test.ts, `pnpm docs:check` | |
+| DOC-007 | scripts/docs/skills.ts, scripts/docs/cli.ts, skills/ (generated), core/src/registry/diagram-type.ts (`AiAssets.authoring`), diagrams/{flowchart,state,orgchart,gantt,lifecycle,sap,process/type}/authoring.ts | scripts/docs/skills.test.ts, `pnpm docs:check` | `authoring` is optional for third-party types; built-in types must have it. |
 | API-008 | packages/api/src/openapi.ts (derived from route table) | api.test.ts | |
 | WEB-032 | core/src/best-effort.ts (`compileBestEffort`), render.ts (`bestEffort`, `partial`, `omitted`); web/src/useDiagram.ts (best effort, lenient JSON), preview/Preview.tsx (`partial` note), App.tsx | core/test/best-effort.test.ts, web/e2e/app.spec.ts (errors drawn and edited; half-typed JSON) | Type-agnostic: follows the diagnostics' pointers only. Not used by the API or the AI repair loop. |
 | WEB-001..004, WEB-007 | packages/web/src/** | packages/web/e2e/app.spec.ts, web/test/locate.test.ts | Includes regression test for stale export during debounce. |
@@ -489,6 +491,7 @@ Tests:        <added / updated>
 | Ver | Date | Change |
 |-----|------|--------|
 | 0.1 | 2026-11-11 | Initial draft. |
+| 0.84 | 2026-12-01 | Owner request: an agent skill per diagram type, with instructions for ingesting material and writing output (DOC-007, new). |
 | 0.83 | 2026-11-23 | Owner request: a diagram with errors is drawn as far as it can be, and can still be edited from the drawing (WEB-032, new; WEB-002 updated). |
 | 0.82 | 2026-11-21 | Owner feedback on the editing experiment: details in collapsible categories named by the schemas (WEB-028, new), changes tried as typing pauses (WEB-029, new), connecting by dragging one shape onto another (WEB-030, new), shapes placed anywhere as drafts until applied or connected (WEB-031, new); WEB-025 and WEB-026 updated. |
 | 0.81 | 2026-11-20 | Owner feedback on the editing experiment: adding and connecting for every type (EXT-012, WEB-026), refusing invalid values in the details pane with the reason shown (WEB-025), and references chosen from lists (WEB-027, new). |

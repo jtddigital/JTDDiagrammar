@@ -8,6 +8,7 @@ import { teamStacks } from './compact.ts';
 import { type OrgChart, type Person } from './model.ts';
 import { checkTags, tagLegend, tagStyle } from './tags.ts';
 import { orgchartSchema } from './schema.ts';
+import { authoring } from './authoring.ts';
 
 /** Reporting lines must form a tree: nobody manages themselves, directly or through others. */
 function validate(m: OrgChart): Diagnostic[] {
@@ -234,6 +235,7 @@ const ai: AiAssets<OrgChart> = {
     // An empty department means none.
     return { version: '1', type: 'orgchart', title, people: people.map(({ department, ...p }) => (department ? { ...p, department } : p)) };
   },
+  authoring,
   guide: `Diagram type: orgchart.
 - One entry per person or role named in the material; "name" is the person (or the role if no name is given), "title" their role.
 - "manager" is the id of who they report to. Exactly the people at the top have no manager.

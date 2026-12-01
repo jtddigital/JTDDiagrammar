@@ -1,0 +1,89 @@
+{
+  "version": "1",
+  "type": "orgchart",
+  "title": "Acme",
+  "stack": true,
+  "styles": {
+    "departments": {
+      "fill": "#f8fafc"
+    }
+  },
+  "departments": [
+    {
+      "name": "Engineering",
+      "style": {
+        "fill": "#eff6ff",
+        "stroke": "#93c5fd"
+      }
+    },
+    {
+      "name": "Product",
+      "style": {
+        "fill": "#f0fdf4",
+        "stroke": "#86efac"
+      }
+    },
+    {
+      "name": "Product Design",
+      "parent": "Product"
+    }
+  ],
+  "people": [
+    {
+      "id": "ceo",
+      "name": "Avery Chen",
+      "title": "CEO",
+      "stack": false
+    },
+    {
+      "id": "cto",
+      "name": "Sam Patel",
+      "title": "CTO",
+      "manager": "ceo",
+      "department": "Engineering"
+    },
+    {
+      "id": "e1",
+      "name": "Riley Kim",
+      "title": "Engineer",
+      "manager": "cto",
+      "department": "Engineering"
+    },
+    {
+      "id": "e2",
+      "name": "Morgan Diaz",
+      "title": "Engineer",
+      "manager": "cto",
+      "department": "Engineering"
+    },
+    {
+      "id": "cpo",
+      "name": "Jordan Lee",
+      "title": "Head of Product",
+      "manager": "ceo",
+      "department": "Product",
+      "stack": false
+    },
+    {
+      "id": "pm",
+      "name": "Casey Ford",
+      "title": "Product Manager",
+      "manager": "cpo",
+      "department": "Product"
+    },
+    {
+      "id": "dl",
+      "name": "Quinn Ross",
+      "title": "Design lead",
+      "manager": "cpo",
+      "department": "Product Design"
+    },
+    {
+      "id": "d1",
+      "name": "Drew Park",
+      "title": "Designer",
+      "manager": "dl",
+      "department": "Product Design"
+    }
+  ]
+}

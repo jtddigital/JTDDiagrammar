@@ -1,0 +1,7 @@
+/** Writing Gantt source directly, e.g. by an agent skill (URS-DOC-007). Field names are the authoring schema's. */
+export const authoring = `- "start" (required) is the project start, the earliest date in the material. All dates are "YYYY-MM-DD"; if the material leaves out the year, take the coming one and say so.
+- "tasks": one item per task, milestone, deliverable or approval the material names, each with "id" and "name". Phases or work packages are items holding their items in their own "tasks" (any depth); they get no dates or duration: they span what is inside.
+- "type": "task" (the default, a bar), "milestone" (a date, no time: due dates, go-lives, launches), "deliverable", "gate" (an approval that holds back what follows), "buffer" (reserve time), "external" (work outside the team).
+- Timing, from what the material states: "start" and "end" only for dates it fixes; "duration" in working days (1 week = 5) for lengths; "after": ["<id>"] when one thing follows another (finish-to-start), or "<id> SS", "<id> FF", "<id> SF" and lags such as "<id> FS+2" only when the material says so. Never invent dependencies; a task with neither a duration nor both dates is taken as one day (a warning).
+- "owner" for who does it. "deadline" for a final deadline (a red line). "calendar": { "holidays": [...] } for days off; "workdays" only if not Monday to Friday.
+- "columns" chooses the table: e.g. ["wbs", "name", "owner", "start", "end", "duration"]; [] for none.`;

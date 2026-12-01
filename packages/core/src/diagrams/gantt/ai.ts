@@ -1,5 +1,6 @@
 import type { AiAssets } from '../../registry/diagram-type.ts';
 import { ITEM_TYPES, type Gantt, type Item } from './model.ts';
+import { authoring } from './authoring.ts';
 
 interface Flat {
   id: string;
@@ -77,6 +78,7 @@ export const ai: AiAssets<Gantt> = {
     const { title, start, items } = g as { title: string; start: string; items: Flat[] };
     return { version: '1', type: 'gantt', title, start, tasks: nest(items) };
   },
+  authoring,
   guide: `Diagram type: gantt.
 - One item per task, milestone, deliverable or approval named in the material; group them with "parent" into the phases or work packages the material describes (any depth). Phases get no duration: they span their items.
 - "duration" is in working days. Milestones, deliverables and gates (approvals that hold back what follows) take no time.
