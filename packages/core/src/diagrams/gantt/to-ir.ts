@@ -64,6 +64,7 @@ export function toIR(m: Gantt): GraphIR {
       columns: (m.columns ?? COLUMNS).map((id) => ({ id, ...HEADER[id] })),
       shade: s.offDays(lo, hi),
       ...(markers(s).length && { markers: markers(s) }),
+      ...(m.timescale && m.timescale !== 'auto' && { unit: m.timescale }),
     },
     ...(legend.length && { legend }),
   };

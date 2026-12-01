@@ -1,3 +1,4 @@
+import { TIME_UNITS } from '../../ir/types.ts';
 import { envelope, id, inGroup, quote, sectionStyles, style, styleBy } from '../../schema/fragments.ts';
 import { WEEKDAYS } from './dates.ts';
 import { COLUMNS, ITEM_TYPES, LINK_PATTERN } from './model.ts';
@@ -14,6 +15,7 @@ export const ganttSchema = {
     ...envelope('gantt'),
     start: date('Project start: items without fixed dates start no earlier.'),
     deadline: date('Finishing after this date is a warning; drawn as a red line.'),
+    timescale: { type: 'string', enum: ['auto', ...TIME_UNITS], default: 'auto', description: 'The time axis: by `day`, `week`, `month` or `quarter`. `auto` (the default) picks one from the length of the work: days up to about six weeks, weeks up to about six months, then months, then quarters.' },
     today: date('Today, or the date the plan is reported at: drawn as a green line at the start of the day.'),
     calendar: {
       type: 'object',

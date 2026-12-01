@@ -1,6 +1,7 @@
-/** The time axis (URS-LY-015): a unit picked from the length of the work, and two header rows. */
+/** The time axis (URS-LY-015): a unit, given or picked from the length of the work (URS-TYP-031), and two header rows. */
+import type { TimeUnit } from '../../ir/types.ts';
 
-export type Unit = 'day' | 'week' | 'month' | 'quarter';
+export type Unit = TimeUnit;
 export interface Tick {
   from: number;
   to: number;
@@ -56,9 +57,9 @@ function ticks(from: number, to: number, first: (d: number) => number, next: (d:
 /** Room (px) before the first and after the last day, so lines leaving a bar's end stay on the chart. */
 const MARGIN = 28;
 
-export function scale(first: number, last: number): Scale {
+export function scale(first: number, last: number, given?: Unit): Scale {
   const span = Math.max(1, last - first);
-  const { unit, px } = UNITS.find((u) => span <= u.upTo)!;
+  const { unit, px } = UNITS.find((u) => (given ? u.unit === given : span <= u.upTo))!;
   const pad = Math.ceil(MARGIN / px);
   const [start, end] = [first - pad, last + pad];
   const month = (d: number) => `${MONTHS[ymd(d).m]} ${ymd(d).y}`;
