@@ -17,6 +17,7 @@ export const FolderOpen = icon('M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v1H7.5a2
 export const Save = icon('M5 3h11l3 3v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V3Zm3 0v5h7V3M8 21v-7h8v7');
 export const Link = icon('M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1');
 export const Download = icon('M12 4v11M7 10l5 5 5-5M5 20h14');
+export const Upload = icon('M12 15V4M7 9l5-5 5 5M5 20h14');
 export const Close = icon('M6 6l12 12M18 6 6 18');
 export const Plus = icon('M12 5v14M5 12h14');
 export const Folder = icon('M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z');

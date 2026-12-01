@@ -7,7 +7,7 @@ const compare = (page: Page) => page.getByRole('region', { name: 'Compare', exac
 
 async function importFiles(page: Page, files: Record<string, string>) {
   const chooser = page.waitForEvent('filechooser');
-  await page.getByRole('button', { name: 'Import' }).click();
+  await page.getByRole('button', { name: 'Import', exact: true }).click();
   await (await chooser).setFiles(Object.entries(files).map(([name, text]) => ({ name, mimeType: 'text/plain', buffer: Buffer.from(text) })));
 }
 

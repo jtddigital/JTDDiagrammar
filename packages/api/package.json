@@ -12,6 +12,7 @@
     "@fastify/static": "^10.1.10",
     "@jtd/ai": "workspace:*",
     "@jtd/core": "workspace:*",
+    "@jtd/documents": "workspace:*",
     "fastify": "^5.12.8"
   },
   "devDependencies": {

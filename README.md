@@ -127,6 +127,21 @@ The toolbar exports what is on screen:
 
 **Share link** copies a link that carries the diagram itself; nothing is uploaded. Whoever opens it gets the diagram as a new file, `Shared.json`, in their workspace.
 
+### Editing the data in Excel
+
+**Data ⤓** exports the diagram's data, not its picture, as an Excel workbook to edit; **Data ⤒** brings it back.
+
+- **What you get.** A *Diagram* sheet of its settings, one sheet per list of items (nodes, lanes, tasks, states, people…) and a sheet for each list inside them (a node's links, a workflow's steps), whose first columns say which item each row belongs to. Gantt tasks and nested states are one sheet with a *Parent* column. A cell with several values takes one per line.
+- **Choosing the columns.** The export dialog lists every field, sheet by sheet and grouped like the details pane. The fields your diagram uses are ticked; ids and required fields always go out. Untick a sheet to leave it out. Your choice is remembered for the file. Tick **Template** for empty sheets to fill in from scratch.
+- **Made for editing.** Choices, yes/no fields and references to other items have drop-down lists; ids stay text (Excel won't turn `01` into `1`) and dates are real dates. Select a header to see what the field means. Grey *(calculated)* columns show what the app works out, such as a Gantt task's start and end; they're for reading, and import ignores them.
+- **Bringing it back.** Choose the workbook in the import dialog. Rows find their item by id; a new id adds an item; the order of the rows becomes the order in the diagram; changing *Parent* moves a task. An empty cell clears that field. For columns, sheets or rows the workbook no longer has, choose whether to keep what the diagram has (the default) or remove it.
+- **See before you apply.** The dialog lists what will be added, changed and removed, and every value that doesn't fit with its cell (`Tasks!E7: Must be a date`). Values that don't fit are not written. **Apply** writes the rest; a saved file gets a version first, so you can go back.
+- **A new diagram from Excel.** Import with no diagram open, or tick **As a new file**, and the workbook becomes a new file of its type.
+
+Import works on JSON files; a YAML or XML file can still be exported, or imported as a new file.
+
+![Choosing what to export to Excel](docs/img/web-data.png)
+
 ## Drafting with AI
 
 Use the AI pane to have a diagram drafted or changed for you.

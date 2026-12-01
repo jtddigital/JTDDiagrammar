@@ -162,6 +162,8 @@ On by default, with nothing to set and no app registration. Each user signs in w
 | GET | `/v1/render?src=…` | SVG for `<img>` embedding; `src` is the JSON document, base64url-encoded |
 | POST | `/v1/validate` | `{ valid, diagnostics }`; JSON, XML or YAML |
 | POST | `/v1/export/{format}` | Another format a type offers, such as `bpmn` |
+| POST | `/v1/workbook` | The diagram's data as an Excel workbook; JSON body `{ source, fields?, template? }` |
+| POST | `/v1/workbook/import` | An edited workbook back into a diagram: `{ source, counts, problems, notes, diagnostics }`. Multipart `workbook`, `source`, `columns`, `rows` (`keep`/`remove`), or the `.xlsx` as the raw body for a new diagram |
 | GET | `/v1/types` | Registered diagram types and their examples |
 | GET | `/v1/schema`, `/v1/schema/{type}` | JSON Schema (2020-12), combined or per type |
 | POST | `/v1/generate` | Diagram source drafted from text and/or files |

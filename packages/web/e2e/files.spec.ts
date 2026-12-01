@@ -139,7 +139,7 @@ test('moves by drag and drop, never into itself (URS-WS-003)', async ({ page }) 
 test('imports files, converting YAML diagrams, and exports a file or the workspace (URS-WS-005)', async ({ page }) => {
   await open(page);
   const chooser = page.waitForEvent('filechooser');
-  await page.getByRole('button', { name: 'Import' }).click();
+  await page.getByRole('button', { name: 'Import', exact: true }).click();
   await (await chooser).setFiles([
     { name: 'door.yaml', mimeType: 'application/yaml', buffer: Buffer.from('version: "1"\ntype: state\ntitle: Door\nstates:\n  - id: closed\n    to: [{ state: open }]\n  - id: open\n') },
     { name: 'data.csv', mimeType: 'text/csv', buffer: Buffer.from('a,b\n1,2\n') },

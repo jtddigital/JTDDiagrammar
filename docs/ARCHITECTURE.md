@@ -533,6 +533,31 @@ As built (WS-035): `core/src/diff/ir.ts` matches nodes, containers, lanes, phase
 6. Diff engine and Compare pane: text, Markdown, CSV (WS-030..034).
 7. Diagram comparison (WS-035).
 
+## 14a. Diagram data in Excel (URS-WS-047..054, API-020, D-010)
+
+A diagram's data goes out to a workbook and comes back through its type's authoring schema; nothing names a type.
+
+```
+documents/src/zip/read.ts       zip reader: central directory, stored and deflated entries (inflate injected, bounded)
+documents/src/xml/parse.ts      small XML reader: no DTDs, five entities, character references
+documents/src/xlsx/read.ts      workbook reader: shared/inline strings, numbers, booleans, dates by number format, cached formula values
+documents/src/xlsx/workbook.ts  multi-sheet writer: styled frozen filtered header, text and date columns, list validations, header prompts, read-only shading, hidden/protected sheets
+core/src/workbook/layout.ts     schema → sheets: Diagram (vertical), a sheet per list of objects, child sheets (parents' keys first), trees (Parent column), dotted nested objects (two levels), lists, maps, JSON
+core/src/workbook/cells.ts      a codec per column kind, both ways
+core/src/workbook/rows.ts       every item by sheet: source pointer, enclosing items' keys or positions, tree parent
+core/src/workbook/export.ts     default selection, sheets with drop-downs, calculated columns, Lists and About sheets
+core/src/workbook/import.ts     rows → items: match by key, else the hidden source pointer, else new; keep/remove policies; problems by cell
+core/src/workbook/patch.ts      minimal JSON Pointer patches, so the web app writes into the source text keeping its formatting
+web/src/workbook/               export and import dialogs, browser (de)compression, patches applied with jsonc-parser
+api/src/routes/workbook.ts      POST /v1/workbook, /v1/workbook/import (zlib)
+```
+
+**Layout.** A list of objects is a sheet. Its key is `id`, else a required `code` or `name`. A list whose items hold a list of the same `$ref` (Gantt tasks, composite states) is one sheet with a `Parent` column, in outline order. Lists inside items are sheets of their own named after the owner's items ("Steps – verdicts"), their first columns the enclosing items' keys (or positions when they have none). Nested objects become dotted columns two levels down; deeper, maps of objects and unions are JSON. Categories and references come from the schema's `$comment` hints, so the dialog groups fields as the details pane does and references get drop-downs: a range over the target sheet's key column when one sheet holds that list, else a static list on the hidden Lists sheet.
+
+**Calculated columns** are the drawing's own table cells (`IRNode.cells`, by `src`), so any type whose IR has a table gets them, as Gantt does. **About** (very hidden, protected) records the format, type, file, time, a fingerprint of the source (FNV-1a) and which sheet holds which list pattern, so a renamed sheet is still found.
+
+**Import** clones the current document and works sheet by sheet, enclosing lists first. Each row finds its owner by the ancestor columns, then its item by key, else by the hidden `_source` pointer (which also lets a row move to another owner), else a new item. The policies: a missing column (or sheet) keeps or removes its fields; a missing row keeps its item in its old place or removes it. A blank cell removes the field, refused for required ones. Values that do not decode are problems by cell and are not written; the diagram's own diagnostics after the import are mapped to cells through `cellOf`. The web app shows the diagram diff (§14), counts per sheet and the problems before **Apply**, saves a version first, then writes `patches(old, new)` into the text by pointer.
+
 ## 15. Direct editing, an isolated experiment (URS-WEB-025..031, EXT-012, D-009)
 
 Editing from the diagram writes to the source text, which stays the single truth; nothing else holds diagram state. All of it is in `packages/web/src/edit/`:

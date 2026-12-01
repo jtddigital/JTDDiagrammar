@@ -16,6 +16,8 @@ import { Preview } from './preview/Preview.tsx';
 import { examples, pretty, registry } from './registry.ts';
 import { useEdit } from './edit/index.ts';
 import { useDiagram } from './useDiagram.ts';
+import { ExportDialog } from './workbook/ExportDialog.tsx';
+import { ImportDialog } from './workbook/ImportDialog.tsx';
 import { CsvTable } from './viewers/CsvTable.tsx';
 import { Markdown, type MarkdownLinks } from './viewers/Markdown.tsx';
 import { FilesPane } from './workspace/FilesPane.tsx';
@@ -48,6 +50,8 @@ export function App() {
   const [reveal, setReveal] = useState<Range>();
   const [cursor, setCursor] = useState<number>();
   const [shared, setShared] = useState(false);
+  /** The Excel data dialogs (URS-WS-047..053). */
+  const [dataDialog, setDataDialog] = useState<'export' | 'import'>();
   const d = useDiagram(text, diagram ? (shownKind.format ?? 'json') : 'none');
   const errors = d.diagnostics.filter((x) => x.severity === 'error').length;
   // The render lags the editor by the debounce; never show or export a stale result as current.
@@ -156,6 +160,9 @@ export function App() {
           downloadBlob(new Blob([bytes as BlobPart], { type: 'application/pdf' }), `${name.replace(/\.[^.]+$/, '')}.pdf`);
         })()}
         formats={diagram && ready ? exportFormats(d.value, registry) : []}
+        canExportData={Boolean(diagram && !viewing && d.value !== undefined && registry.type(String((d.value as { type?: unknown }).type)))}
+        onExportData={() => setDataDialog('export')}
+        onImportData={() => setDataDialog('import')}
         onExport={(format) => {
           const out = exportDiagram(d.value, format, registry);
           if (out.text !== undefined) downloadText(out.text, out.mediaType!, out.extension!, d.title);
@@ -245,6 +252,23 @@ export function App() {
           },
         }}
       />
+      {dataDialog === 'export' && d.value !== undefined && <ExportDialog doc={d.value} text={text} {...(shownName && { file: shownName })} onClose={() => setDataDialog(undefined)} />}
+      {dataDialog === 'import' && (
+        <ImportDialog
+          {...(diagram && !viewing && d.value !== undefined && { current: { doc: d.value, text, format: shownKind.format ?? 'json', ...(shownName && { file: shownName }) } })}
+          onClose={() => setDataDialog(undefined)}
+          onApply={async ({ text: next, newFile }) => {
+            if (newFile) {
+              const id = await ws.create(ws.open?.parent ?? null, 'file', newFile, next);
+              if (id) await ws.openFile(id);
+              return;
+            }
+            // A saved file gets a version first, so the import can be undone (URS-WS-052).
+            if (ws.open) await ws.save();
+            setText(next);
+          }}
+        />
+      )}
     </div>
   );
 }

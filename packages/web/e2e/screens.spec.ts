@@ -32,7 +32,7 @@ test('compare', async ({ page }) => {
   await page.route('/v1/ai', (r) => r.fulfill({ json: { enabled: true, model: 'claude-opus-5-5' } }));
   await open(page);
   const chooser = page.waitForEvent('filechooser');
-  await page.getByRole('button', { name: 'Import' }).click();
+  await page.getByRole('button', { name: 'Import', exact: true }).click();
   await (await chooser).setFiles([
     { name: 'plan-v1.md', mimeType: 'text/markdown', buffer: Buffer.from('# Launch plan\n\nShip the beta to the pilot group in May.\n\n- [x] Draft the release notes\n- [ ] Review with support\n\n| Step | Days |\n|:--|--:|\n| Build | 5 |\n| Test | 3 |\n\nWe will decide on pricing later.\n') },
     { name: 'plan-v2.md', mimeType: 'text/markdown', buffer: Buffer.from('# Launch plan\n\nShip the beta to every customer in June.\n\n- [x] Draft the release notes\n- [x] Review with support\n- [ ] Train the sales team\n\n| Step | Days |\n|:--|--:|\n| Build | 5 |\n| Test | 4 |\n') },
@@ -83,4 +83,14 @@ test('compare diagrams', async ({ page }) => {
   await page.getByRole('list', { name: 'Changes' }).getByRole('button', { name: /Check receipts/ }).click();
   await page.waitForTimeout(300);
   await page.screenshot({ path: '../../docs/img/web-compare-diagram.png' });
+});
+
+test('data export', async ({ page }) => {
+  await open(page);
+  await page.getByLabel('Example').selectOption({ label: 'Gantt chart: Gantt chart, styled' });
+  await page.waitForTimeout(500);
+  await page.getByRole('button', { name: 'Export data to Excel' }).click();
+  await page.locator('[data-sheet="Tasks"] summary').click();
+  await page.waitForTimeout(200);
+  await page.screenshot({ path: '../../docs/img/web-data.png' });
 });
