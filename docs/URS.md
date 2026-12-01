@@ -2,7 +2,7 @@
 
 | Field   | Value |
 |---------|-------|
-| Version | 0.85 (draft) |
+| Version | 0.86 (draft) |
 | Status  | Planning |
 | Owner   | Product |
 
@@ -78,6 +78,7 @@ A multi-type diagram language. Users define diagrams (flowcharts, cross-function
 | URS-TYP-028 | C | SAP MDG change requests: change request steps, change request statuses and rule-based workflow with BRF+ decision tables. Charted with the `process` type in the `sap` profile, which adds the MDG stereotypes (change request, status, action, workflow, step); decision tables are named rules evaluated by BRF+. | Example; maps onto the process model (URS-PM-016). | T | Verified |
 | URS-TYP-029 | S | Signals, subscriptions, channels and rules drawn in the lifecycle and sap types (URS-PM-010, URS-PM-014): a Signals row (each signal in the column of the state or status whose entry publishes it, a dotted arrow from it) and a Subscribers row (external systems, handlers, operations, one node per name), with dashed arrows to subscribers labelled with the channel, and to a workflow's or release strategy's start; top-level rules with text and `via`, referenced by id from gates, steps, workflow start conditions and release conditions, shown with their text. | Examples; legend entries; checks: unique ids, known states, workflows and rules, one target per subscriber. | T | Verified |
 | URS-TYP-030 | S | Gantt **today line**: an optional `today` date (the date the plan is reported at) is drawn as a green dashed line down the chart at the start of that day, labelled "Today", next to the red deadline line. The chart widens to show it when it falls outside the work. An unreal date is an error. It is a fixed date in the source, so the same source always draws the same chart. | Unit tests: the line's place, colour and label; a date outside the work widens the chart; an unreal date is an error. README example. | T | Verified |
+| URS-TYP-031 | S | Gantt **time scale**: `timescale` draws the time axis by `day`, `week`, `month` or `quarter` (the header's lower row shows day numbers, the Monday of each week, month names or quarters; the upper row months or years), whatever the length of the work. `auto`, the default, picks the unit from the length of the work as before. The unit is generic in the timeline IR (`timeline.unit`), so any timeline type can use it. | Unit tests: each unit's width and headers; `auto` and absent match. | T | Verified |
 | URS-TYP-007 | W | Sequence and ER diagram types. | — | T | Proposed |
 
 ### 3.3 Input / Language (IN)
@@ -479,6 +480,7 @@ Updated with each change. `—` = not started.
 | TYP-025..027 | sap/{model,schema,columns,documents,release,matrix,workflows,to-ir,to-process,validate,ai,examples}.ts (`reject`, `tcodes`, `txLabel`, `hasStatuses`, `docColumn`); process/profiles.ts (tags `tcodes` on steps, `reject` on release codes) | core/test/sap.test.ts (follow-ons), process.test.ts (mappings of every example), ai-assets (round trip), quality baseline, README examples `purchase-requisition` and `transaction-control` | `sap.statuses` now asks for statuses or documents. sap-transaction-control bends 11 → 10 after its transaction labels grew. |
 | TYP-029, PM-010 | core/src/diagrams/process/events.ts (`eventsSchema`, `eventDiagnostics`, `eventParts`, `eventLegend`, `eventsToProcess`, `ruleTexts`), shapes/{shape,library}.ts (`signal`, `labelDx`), render/svg/index.ts; lifecycle and sap model, schema, to-ir, legend, validate, to-process, examples; sap/model.ts (`withRules`) | core/test/events.test.ts, process.test.ts (mappings of the new examples), quality baseline, README examples | One helper draws both types. A referenced rule's text joins the conditions it is referenced from, so the existing gates and "If: …" lines show it; the process model keeps the rule by id too. Lifecycle shows the actions band whenever there are signals. AI extraction of signals and rules is not part of this requirement. |
 | TYP-030 | core/src/diagrams/gantt/{model,schema,schedule (`today`, unreal date),to-ir (`markers`: deadline red, today green),examples (`styled`),authoring}.ts; layout/timeline (markers), render/svg/grid.ts (marker colour from style) | core/test/gantt-render.test.ts (place, colour, label, widening), gantt-schedule.test.ts (unreal date), README `styled` example | No change to layout or render: today is a timeline marker with a style. |
+| TYP-031 | core/src/ir/types.ts (`Timeline.unit`, `TIME_UNITS`), layout/timeline/{scale.ts (`scale(…, unit)`), index.ts}; diagrams/gantt/{model,schema,to-ir,authoring}.ts | core/test/gantt-render.test.ts (units, headers, auto) | |
 
 ## 5. Change Impact Assessment (required per change)
 ```
@@ -493,6 +495,7 @@ Tests:        <added / updated>
 | Ver | Date | Change |
 |-----|------|--------|
 | 0.1 | 2026-11-11 | Initial draft. |
+| 0.86 | 2026-12-01 | Owner request: Gantt time axis by day, week or month (TYP-031, new). |
 | 0.85 | 2026-12-01 | Owner request: a Gantt `today` date drawn as a green line, like the deadline (TYP-030, new). |
 | 0.84 | 2026-12-01 | Owner request: an agent skill per diagram type, with instructions for ingesting material and writing output (DOC-007, new). |
 | 0.83 | 2026-11-23 | Owner request: a diagram with errors is drawn as far as it can be, and can still be edited from the drawing (WEB-032, new; WEB-002 updated). |

@@ -135,6 +135,26 @@ describe('gantt chart (URS-TYP-015, URS-TYP-017)', () => {
     expect(late.rules!.find((r) => r.label === 'Today')!.from.x).toBeGreaterThan(late.nodes[0]!.x + late.nodes[0]!.w);
   });
 
+  it('draws the axis by day, week, month or quarter when asked, and picks one otherwise (URS-TYP-031)', () => {
+    const tasks = [{ id: 'a', name: 'A', duration: 60 }];
+    const width = (timescale?: Gantt['timescale']) => {
+      const g = drawn(plan(tasks, timescale ? { timescale } : {}));
+      return g.nodes.find((n) => n.id === 'a')!.w;
+    };
+    const [day, week, month, quarter] = (['day', 'week', 'month', 'quarter'] as const).map(width);
+    // The same work gets narrower as the unit grows; auto picks weeks for twelve weeks of work.
+    expect(day).toBeGreaterThan(week!);
+    expect(week).toBeGreaterThan(month!);
+    expect(month).toBeGreaterThan(quarter!);
+    expect(width('auto')).toBe(week);
+    expect(width()).toBe(week);
+    // The bottom header follows the unit: day numbers, Mondays, month names.
+    const headers = (timescale: Gantt['timescale']) => drawn(plan(tasks, { timescale })).cells!.filter((c) => c.fill === 'header' && c.y > 0 && c.text).map((c) => c.text);
+    expect(headers('day')).toContain('5');
+    expect(headers('month')).toEqual(expect.arrayContaining(['Jan', 'Feb']));
+    expect(scale(dayOf('2027-01-04')!, dayOf('2027-01-05')!, 'month').unit).toBe('month');
+  });
+
   it('picks the axis unit from the length of the work', () => {
     const d = dayOf('2027-01-04')!;
     expect([10, 100, 500, 2000].map((n) => scale(d, d + n).unit)).toEqual(['day', 'week', 'month', 'quarter']);

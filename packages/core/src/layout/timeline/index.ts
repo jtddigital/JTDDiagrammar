@@ -33,7 +33,7 @@ export const timeline: LayoutEngine = {
     const t = ir.timeline ?? { columns: [] };
     const spans = ir.nodes.flatMap((n) => (n.span ? [n.span] : []));
     const days = [...spans.flat(), ...(t.markers ?? []).map((m) => m.day)];
-    const s = days.length ? scale(Math.min(...days), Math.max(...days) + 1) : scale(0, 1);
+    const s = days.length ? scale(Math.min(...days), Math.max(...days) + 1, t.unit) : scale(0, 1, t.unit);
     const head = 2 * TIER;
     const rowTop = (i: number) => head + i * ROW;
 

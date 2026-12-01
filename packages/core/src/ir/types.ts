@@ -159,4 +159,9 @@ export interface Timeline {
   shade?: number[];
   /** Lines down the chart at the start of a day, e.g. a deadline. */
   markers?: { day: number; label: string; style?: Style }[];
+  /** The time axis unit; picked from the length of the work when absent (URS-LY-015, URS-TYP-031). */
+  unit?: TimeUnit;
 }
+
+export const TIME_UNITS = ['day', 'week', 'month', 'quarter'] as const;
+export type TimeUnit = (typeof TIME_UNITS)[number];

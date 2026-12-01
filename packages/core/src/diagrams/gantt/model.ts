@@ -1,4 +1,4 @@
-import type { Style, Theme } from '../../ir/types.ts';
+import type { Style, Theme, TimeUnit } from '../../ir/types.ts';
 import type { Weekday } from './dates.ts';
 
 /** What an item is (URS-TYP-015). An item with `tasks` inside is a summary, whatever its type. */
@@ -40,6 +40,8 @@ export interface Gantt {
   deadline?: string;
   /** The status date: drawn as a green line (URS-TYP-030). */
   today?: string;
+  /** The time axis: by day, week, month or quarter; `auto` (the default) picks one from the length of the work (URS-TYP-031). */
+  timescale?: 'auto' | TimeUnit;
   calendar?: { workdays?: Weekday[]; holidays?: string[] };
   /** Table columns left of the chart, in order. */
   columns?: Column[];
