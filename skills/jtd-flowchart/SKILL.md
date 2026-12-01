@@ -1,6 +1,6 @@
 ---
 name: jtd-flowchart
-description: Turn documents, notes, lists or tables into a JTDDiagrammar flowchart (JSON source, "type": "flowchart") that the JTDDiagrammar app or API draws as SVG. Flowcharts. Add lanes (and optional phases) for a cross-functional flowchart. Use when asked to create, draft, extract or update a flowchart for JTDDiagrammar.
+description: "Turn documents, notes, lists or tables into a JTDDiagrammar flowchart (JSON source of type flowchart) that the JTDDiagrammar app or API draws as SVG. Flowcharts. Add lanes (and optional phases) for a cross-functional flowchart. Use when asked to create, draft, extract or update a flowchart for JTDDiagrammar."
 ---
 
 # Flowchart (JTDDiagrammar)

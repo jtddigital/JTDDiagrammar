@@ -1,6 +1,6 @@
 ---
 name: jtd-gantt
-description: Turn documents, notes, lists or tables into a JTDDiagrammar gantt chart (JSON source, "type": "gantt") that the JTDDiagrammar app or API draws as SVG. Tasks, milestones and their dependencies over time. For project plans. Use when asked to create, draft, extract or update a gantt chart for JTDDiagrammar.
+description: "Turn documents, notes, lists or tables into a JTDDiagrammar gantt chart (JSON source of type gantt) that the JTDDiagrammar app or API draws as SVG. Tasks, milestones and their dependencies over time. For project plans. Use when asked to create, draft, extract or update a gantt chart for JTDDiagrammar."
 ---
 
 # Gantt chart (JTDDiagrammar)

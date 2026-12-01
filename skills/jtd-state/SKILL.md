@@ -1,6 +1,6 @@
 ---
 name: jtd-state
-description: Turn documents, notes, lists or tables into a JTDDiagrammar state diagram (JSON source, "type": "state") that the JTDDiagrammar app or API draws as SVG. States and the transitions between them, with composite (nested) states. For lifecycles and modes. Use when asked to create, draft, extract or update a state diagram for JTDDiagrammar.
+description: "Turn documents, notes, lists or tables into a JTDDiagrammar state diagram (JSON source of type state) that the JTDDiagrammar app or API draws as SVG. States and the transitions between them, with composite (nested) states. For lifecycles and modes. Use when asked to create, draft, extract or update a state diagram for JTDDiagrammar."
 ---
 
 # State diagram (JTDDiagrammar)

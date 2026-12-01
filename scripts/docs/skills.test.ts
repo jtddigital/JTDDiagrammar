@@ -1,4 +1,4 @@
-import { compile, createRegistry, hasErrors, type JsonSchema } from '@jtd/core';
+import { compile, createRegistry, hasErrors, parseYaml, type JsonSchema } from '@jtd/core';
 import { describe, expect, it } from 'vitest';
 import { skills } from './skills.ts';
 
@@ -19,11 +19,17 @@ const names = (s: unknown, out = new Set<string>()): Set<string> => {
 describe('agent skills, one per diagram type (URS-DOC-007)', () => {
   it.each(reg.types().map((t) => [t.id, t] as const))('%s: SKILL.md with valid front matter, its schema and its examples', (id, t) => {
     const md = files.get(`skills/jtd-${id}/SKILL.md`)!;
-    const front = /^---\nname: (.+)\ndescription: (.+)\n---\n/.exec(md);
-    expect(front?.[1]).toBe(`jtd-${id}`);
+    // The front matter must be real YAML: Microsoft 365 Copilot refuses a skill whose description holds an unquoted ": ".
+    const yaml = /^---\n([\s\S]*?)\n---\n/.exec(md)?.[1] ?? '';
+    const parsed = parseYaml(yaml);
+    expect(parsed.diagnostics).toEqual([]);
+    const front = parsed.value as { name: string; description: string };
+    expect(Object.keys(front)).toEqual(['name', 'description']);
     // Agent Skills limits: a lowercase, hyphenated name of at most 64 characters; a description of at most 1024.
-    expect(front![1]).toMatch(/^[a-z0-9-]{1,64}$/);
-    expect(front![2]!.length).toBeLessThanOrEqual(1024);
+    expect(front.name).toBe(`jtd-${id}`);
+    expect(front.name).toMatch(/^[a-z0-9-]{1,64}$/);
+    expect(front.description).toContain(t.description);
+    expect(front.description.length).toBeLessThanOrEqual(1024);
     expect(JSON.parse(files.get(`skills/jtd-${id}/schema.json`)!) as JsonSchema).toEqual(t.schema);
     for (const ex of t.examples) {
       expect(JSON.parse(files.get(`skills/jtd-${id}/examples/${ex.name}.json`)!)).toEqual(ex.source);

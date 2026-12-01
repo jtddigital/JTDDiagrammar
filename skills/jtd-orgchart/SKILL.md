@@ -1,6 +1,6 @@
 ---
 name: jtd-orgchart
-description: Turn documents, notes, lists or tables into a JTDDiagrammar org chart (JSON source, "type": "orgchart") that the JTDDiagrammar app or API draws as SVG. People and who they report to. For teams and organisations. Use when asked to create, draft, extract or update a org chart for JTDDiagrammar.
+description: "Turn documents, notes, lists or tables into a JTDDiagrammar org chart (JSON source of type orgchart) that the JTDDiagrammar app or API draws as SVG. People and who they report to. For teams and organisations. Use when asked to create, draft, extract or update a org chart for JTDDiagrammar."
 ---
 
 # Org chart (JTDDiagrammar)

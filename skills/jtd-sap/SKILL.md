@@ -1,6 +1,6 @@
 ---
 name: jtd-sap
-description: Turn documents, notes, lists or tables into a JTDDiagrammar sap status and workflow (JSON source, "type": "sap") that the JTDDiagrammar app or API draws as SVG. An SAP object’s system and user statuses, the business transactions each allows, and the flexible workflows that approve it. For status profiles, transaction control and flexible workflow. Use when asked to create, draft, extract or update a sap status and workflow for JTDDiagrammar.
+description: "Turn documents, notes, lists or tables into a JTDDiagrammar sap status and workflow (JSON source of type sap) that the JTDDiagrammar app or API draws as SVG. An SAP object’s system and user statuses, the business transactions each allows, and the flexible workflows that approve it. For status profiles, transaction control and flexible workflow. Use when asked to create, draft, extract or update a sap status and workflow for JTDDiagrammar."
 ---
 
 # SAP status and workflow (JTDDiagrammar)

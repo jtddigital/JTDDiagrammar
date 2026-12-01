@@ -1,6 +1,6 @@
 ---
 name: jtd-lifecycle
-description: Turn documents, notes, lists or tables into a JTDDiagrammar object lifecycle (JSON source, "type": "lifecycle") that the JTDDiagrammar app or API draws as SVG. Object states (grouped into lifecycle stages) against the workflows that move a record between them. For Veeva Vault and similar object lifecycles. Use when asked to create, draft, extract or update a object lifecycle for JTDDiagrammar.
+description: "Turn documents, notes, lists or tables into a JTDDiagrammar object lifecycle (JSON source of type lifecycle) that the JTDDiagrammar app or API draws as SVG. Object states (grouped into lifecycle stages) against the workflows that move a record between them. For Veeva Vault and similar object lifecycles. Use when asked to create, draft, extract or update a object lifecycle for JTDDiagrammar."
 ---
 
 # Object lifecycle (JTDDiagrammar)

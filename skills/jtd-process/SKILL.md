@@ -1,6 +1,6 @@
 ---
 name: jtd-process
-description: Turn documents, notes, lists or tables into a JTDDiagrammar process (JSON source, "type": "process") that the JTDDiagrammar app or API draws as SVG. An object’s states (in one or more regions), the operations, signals and rules that move it, what each state permits, and its workflows, written in the canonical process terms. For platforms without a type of their own, e.g. IBM Maximo, PTC Windchill, ServiceNow. Use when asked to create, draft, extract or update a process for JTDDiagrammar.
+description: "Turn documents, notes, lists or tables into a JTDDiagrammar process (JSON source of type process) that the JTDDiagrammar app or API draws as SVG. An object’s states (in one or more regions), the operations, signals and rules that move it, what each state permits, and its workflows, written in the canonical process terms. For platforms without a type of their own, e.g. IBM Maximo, PTC Windchill, ServiceNow. Use when asked to create, draft, extract or update a process for JTDDiagrammar."
 ---
 
 # Process (JTDDiagrammar)

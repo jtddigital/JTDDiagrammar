@@ -39,7 +39,8 @@ function skill(t: DiagramType): string {
   return [
     '---',
     `name: jtd-${t.id}`,
-    `description: Turn documents, notes, lists or tables into a JTDDiagrammar ${t.title.toLowerCase()} (JSON source, "type": "${t.id}") that the JTDDiagrammar app or API draws as SVG. ${t.description} Use when asked to create, draft, extract or update a ${t.title.toLowerCase()} for JTDDiagrammar.`,
+    // Quoted: a plain YAML value may not hold ": " (URS-DOC-007). A JSON string is a valid YAML double-quoted scalar.
+    `description: ${JSON.stringify(`Turn documents, notes, lists or tables into a JTDDiagrammar ${t.title.toLowerCase()} (JSON source of type ${t.id}) that the JTDDiagrammar app or API draws as SVG. ${t.description} Use when asked to create, draft, extract or update a ${t.title.toLowerCase()} for JTDDiagrammar.`)}`,
     '---',
     '',
     `# ${t.title} (JTDDiagrammar)`,
