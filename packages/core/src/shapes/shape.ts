@@ -32,6 +32,8 @@ export interface Shape {
   paint?: 'noteFill' | 'barFill';
   /** Text area inside a w × h box, for fixed-size nodes (URS-DM-017). Default: the box less padding. */
   inner?(w: number, h: number): { w: number; h: number };
+  /** In a timeline row: sits near the bottom of the row instead of in its middle (summary bars, URS-TYP-015). */
+  rowBottom?: boolean;
   /** Vertical offset of the label centre from the box centre. */
   labelDy?(w: number, h: number): number;
   /** Horizontal offset of the label centre from the box centre, e.g. past a glyph on the left. */

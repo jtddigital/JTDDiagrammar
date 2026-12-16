@@ -9,6 +9,8 @@ import { route } from './route.ts';
 import { scale } from './scale.ts';
 
 const ROW = 30;
+/** Space under a shape that sits at the bottom of its row. */
+const ROW_FOOT = 4;
 const TIER = 22;
 const INDENT = 14;
 const MAX_COLUMN = 280;
@@ -92,7 +94,9 @@ export const timeline: LayoutEngine = {
       const size = shape(n.shape).size(0, 0);
       const [x0, x1] = [X(n.span[0]), X(n.span[1])];
       const w = x1 > x0 ? Math.max(x1 - x0, 2) : size.w;
-      return { x: x1 > x0 ? x0 : x0 - w / 2, y: rowTop(i) + (ROW - size.h) / 2, w, h: size.h };
+      // A shape that asks to sit near the bottom of its row (a summary under its own row's name); others in the middle.
+      const y = shape(n.shape).rowBottom ? rowTop(i) + ROW - size.h - ROW_FOOT : rowTop(i) + (ROW - size.h) / 2;
+      return { x: x1 > x0 ? x0 : x0 - w / 2, y, w, h: size.h };
     });
     const nodes: PlacedNode[] = ir.nodes.flatMap((n, i) => (boxes[i] ? [{ id: n.id, shape: n.shape, lines: [n.label ?? n.id], ...boxes[i] }] : []));
     const row = new Map(ir.nodes.map((n, i) => [n.id, i]));

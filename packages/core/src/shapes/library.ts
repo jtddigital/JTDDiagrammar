@@ -221,13 +221,13 @@ const roundBar = (w: number, h: number) => {
 };
 /** Task: a rounded bar. */
 const task: Shape = { id: 'task', unlabelled: true, paint: 'barFill', size: () => ({ w: 34, h: 14 }), outline: roundBar, port: mid };
-/** Summary: a solid bracket over its items, with pointed caps. */
-const SUMMARY_BAR = 7;
+/** Summary: a thin solid bracket along the bottom of its row, over its items, with pointed caps. */
+const SUMMARY_BAR = 3.5;
 const summaryOutline = (w: number, h: number) => {
-  const cap = Math.min(6, w / 2);
+  const cap = Math.min(4, w / 2);
   return `M0 0H${n(w)}V${n(h)}L${n(w - cap)} ${n(SUMMARY_BAR)}H${n(cap)}L0 ${n(h)}Z`;
 };
-const summary: Shape = { id: 'summary', unlabelled: true, size: () => ({ w: 34, h: 12 }), outline: summaryOutline, solid: summaryOutline, port: mid };
+const summary: Shape = { id: 'summary', unlabelled: true, rowBottom: true, size: () => ({ w: 34, h: 6 }), outline: summaryOutline, solid: summaryOutline, port: mid };
 /** Milestone: a solid diamond. */
 const diamond = (w: number, h: number) => `M${n(w / 2)} 0L${n(w)} ${n(h / 2)}L${n(w / 2)} ${n(h)}L0 ${n(h / 2)}Z`;
 const milestone: Shape = { id: 'milestone', unlabelled: true, size: () => ({ w: 16, h: 16 }), outline: diamond, solid: diamond, port: mid };
