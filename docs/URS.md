@@ -508,7 +508,7 @@ Tests:        <added / updated>
 | Ver | Date | Change |
 |-----|------|--------|
 | 0.1 | 2026-11-11 | Initial draft. |
-| 0.89 | 2026-12-16 | Owner request: Gantt summary (phase) bars half as thick, near the bottom of their row (TYP-015 updated; LY-015 shapes may ask to sit at the bottom of a row). |
+| 0.89 | 2026-12-16 | Owner request: Gantt summary (phase) bars a quarter as thick (halved twice), near the bottom of their row (TYP-015 updated; LY-015 shapes may ask to sit at the bottom of a row). |
 | 0.88 | 2026-12-01 | Owner request: diagram data out to Excel and back, with field choice, keep/remove policies, preview, validation, drop-downs, read-only columns, templates and API (D-010; WS-047..054, API-020, new). |
 | 0.87 | 2026-12-01 | Owner request: Gantt rows sorted by start or end date, at chosen WBS levels (TYP-032, new). |
 | 0.86 | 2026-12-01 | Owner request: Gantt time axis by day, week or month (TYP-031, new). |
